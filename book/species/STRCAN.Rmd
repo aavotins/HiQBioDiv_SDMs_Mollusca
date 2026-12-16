@@ -22,10 +22,7 @@ render_expert_scores(species_result)
 
 
 
-
-
-
-
+The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Known and field-verified locations are well classified, and no clearly implausible areas of high or low suitability have been identified. Although a few areas of potentially underestimated suitability remain unverified in the field, the spatial predictions are consistent with current knowledge of the species’ distribution. Both the response functions and habitat suitability map are considered of high quality and suitable for species conservation, management planning and scenario modelling.
 
 
 
@@ -45,15 +42,124 @@ render_prioritization_summary(species_result)
 
 
 
+The following diagram describes version evolution during modelling. 
+Colour codes:
+
+- **white**: branch in version evolution from the initial EGV selection up 
+until the best version;
+
+- **green**: the final version;
+
+- **grey**: other versions.
+
+All the modifications leading to the final model version are described below the 
+diagram.
 
 
+```{r, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(DiagrammeR))
+suppressPackageStartupMessages(library(DiagrammeRsvg))
+suppressPackageStartupMessages(library(rsvg))
+
+bombom_shema="digraph flowchart {
+  rankdir = LR
 
 
-Describe model-version changes here. R chunks may be included in this block.
+  # node type pamatainavas
+  node [fontname = Helvetica, shape = none,style=none,fontface=bold,fontsize=6,fontcolor=white];{
+    node [label='Pamatainavas']; level0;
+    node [label='Level 1']; level1;
+    node [label='Level 2']; level2;
+    node [label='Level 3']; level3;
+    node [label='Level 4']; level4;
+    node [label='Level 5']; level5;
+    node [label='Level 6']; level6;
+    node [label='Level 7']; level7;
+    node [label='Level 8']; level8;
+  }
 
 
+  # node type 0: grupas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+    node [label='STRCAN']; sp;
+  }
 
 
+    # node type: previous-best
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=black, fillcolor='#407F40'];{
+  node [label='v0c1_CE']; v0c1_CE;
+  }
+  
+    # specify which nodes are of the same 'rank' so that they'll be drawn at the same level
+      {rank = same; level0 sp}
+      {rank = same; level1 v0c1_CE}
+
+    edge[tailclip = true, headclip = true,color=white,arrowhead=none];
+      level0 -> level1
+      level1 -> level2
+      level2 -> level3
+      level3 -> level4
+      level4 -> level5
+      level5 -> level6
+      level6 -> level7
+      level7 -> level8
+      
+    edge[tailclip = true, headclip = true,color=black,arrowhead=none];
+      sp -> v0c1_CE
+
+}"
+
+species_code="STRCAN"
+graph <- DiagrammeR::grViz(bombom_shema)
+
+# Persistent output directory relative to book/
+out_dir <- file.path("figures", "version_evolution")
+
+if (!dir.exists(out_dir)) {
+  dir.create(
+    out_dir,
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+}
+
+svg_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.svg")
+)
+
+pdf_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.pdf")
+)
+
+svg_txt <- DiagrammeRsvg::export_svg(graph)
+
+writeLines(
+  svg_txt,
+  svg_file
+)
+
+rsvg::rsvg_pdf(
+  svg_file,
+  pdf_file
+)
+
+if (knitr::is_html_output()) {
+
+  knitr::include_graphics(svg_file)
+
+} else if (knitr::is_latex_output()) {
+
+  knitr::include_graphics(pdf_file)
+}
+
+
+```
+
+
+There were no modifications made for the initial selection of EGVs.
 
 
 

@@ -21,7 +21,13 @@ render_expert_scores(species_result)
 
 
 
+
+
+
 The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no apparent ecological inconsistencies. The habitat suitability map is the most satisfactory among the evaluated model versions, with plausible areas of low suitability and reduced, although still apparent, overprediction associated with water bodies. However, high suitability is predicted in some areas where the species is known to be absent, notably the Gauja valley between Sigulda and Līgatne. Such discrepancies may reflect unaccounted-for microclimatic conditions associated with ravines, slopes and river valleys. Overall, the model is ecologically credible, but remaining spatial inconsistencies warrant caution when interpreting single-species conservation prioritisation results.
+
+
+
 
 
 
@@ -37,6 +43,9 @@ render_prioritization_summary(species_result)
 ### Model development history {-}
 
 <!-- BEGIN USER:version_evolution -->
+
+
+
 
 
 
@@ -80,7 +89,7 @@ bombom_shema="digraph flowchart {
 
   # node type 0: grupas
   node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
-    node [label='ENAMON']; sp2;
+    node [label='ENAMON']; sp;
   }
 
   # node type: versijas
@@ -96,7 +105,6 @@ bombom_shema="digraph flowchart {
   node [label='v1b1']; v1b1;
   node [label='v2b1']; v2b1;
   node [label='v3b1']; v3b1;  
-  node [label='cv_v3b1']; cv_v3b1;
   }
   
     # node type: previous-best
@@ -105,7 +113,7 @@ bombom_shema="digraph flowchart {
   }
   
     # specify which nodes are of the same 'rank' so that they'll be drawn at the same level
-      {rank = same; level0 sp2}
+      {rank = same; level0 sp}
       {rank = same; level1 v0b1_CE cv_v0b1_CE}
       {rank = same; level2 v1b1 cv_v1b1}
       {rank = same; level3 v2b1 cv_v2b1}
@@ -122,11 +130,11 @@ bombom_shema="digraph flowchart {
       level7 -> level8
       
     edge[tailclip = true, headclip = true,color=black,arrowhead=none];
-      sp3 -> v0b1_CE
+      sp -> v0b1_CE
       v0b1_CE -> v1b1
       v1b1 -> v2b1
       v2b1 -> v3b1
-      sp3 -> cv_v0b1_CE
+      sp -> cv_v0b1_CE
       v0b1_CE -> cv_v1b1
       v1b1 -> cv_v2b1
       v2b1 -> cv_v3b1
@@ -221,6 +229,9 @@ if (knitr::is_html_output()) {
 - EGVs excluded:
 
   - egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+
+
+
 
 
 
