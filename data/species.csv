@@ -1,0 +1,30 @@
+code,group,scientific_name,account_name,result_dir,sort_order
+BOMBOM,Amphibia,Bombina bombina,Bombina bombina (BOMBOM),results/BOMBOMv2b,1
+BUFBUF,Amphibia,Bufo bufo,Bufo bufo (BUFBUF),results/BUFBUFv2bNM,2
+BUFBUFmonitoring,Amphibia,Bufo bufo,Bufo bufo water (BUFBUFmonitoring),results/BUFBUFmonitoringv2b5celi,3
+BUFBUFterrestrial,Amphibia,Bufo bufo,Bufo bufo terrestrial (BUFBUFterrestrial),results/BUFBUFterrestrialv2b1celi,4
+BUFVIR,Amphibia,Bufotes viridis,Bufotes viridis (BUFVIR),results/BUFVIRv2a1_2025,5
+HYLORI,Amphibia,Hyla orientalis,Hyla orientalis (HYLORI),results/HYLORIv4b1_2025,6
+HYLORImonitoring,Amphibia,Hyla orientalis,Hyla orientalis water (HYLORImonitoring),results/HYLORImonitoring_v2b1,7
+LISVUL,Amphibia,Lissotriton vulgaris,Lissotriton vulgaris (LISVUL),results/LISVULv2a,8
+LISVULlarvae,Amphibia,Lissotriton vulgaris,Lissotriton vulgaris larvae (LISVULlarvae),results/LISVULlarvaev4a1,9
+LISVULterrestrial,Amphibia,Lissotriton vulgaris,Lissotriton vulgaris terrestrial (LISVULterrestrial),results/LISVULterrestrialv4b1,10
+PELFUS,Amphibia,Pelobates fuscus,Pelobates fuscus (PELFUS),results/PELFUSv2b,11
+PELFUSmonitoring,Amphibia,Pelobates fuscus,Pelobates fuscus water (PELFUSmonitoring),results/PELFUSmonitoring_v2b5,12
+PELSPP,Amphibia,Pelophylax sp.,Pelophylax sp. (PELSPP),results/PELSPPv3b,13
+PELSPPmonitoring,Amphibia,Pelophylax sp.,Pelophylax sp. water (PELSPPmonitoring),results/PELSPPmonitoring_v2b1,14
+RANARV,Amphibia,Rana arvalis,Rana arvalis (RANARV),results/RANARVv4a1,15
+RANARVmonitoring,Amphibia,Rana arvalis,Rana arvalis monitoring (RANARVmonitoring),results/RANARVmonitoringv2b5celi,16
+RANARVterrestrial,Amphibia,Rana arvalis,Rana arvalis terrestrial (RANARVterrestrial),results/RANARVterrestrialv2b1celi,17
+RANTEM,Amphibia,Rana temporaria,Rana temporaria (RANTEM),results/RANTEMv5b1NM,18
+RANTEMmonitoring,Amphibia,Rana temporaria,Rana temporaria monitoring (RANTEMmonitoring),results/RANTEMmonitoring_v2b1,19
+RANTEMterrestrial,Amphibia,Rana temporaria,Rana temporaria terrestrial (RANTEMterrestrial),results/RANTEMterrestrialv2b1celi,20
+TRICRI,Amphibia,Triturus cristatus,Triturus cristatus (TRICRI),results/TRICRIv4a5,21
+TRICRIlarvae,Amphibia,Triturus cristatus,Triturus cristatus larvae (TRICRIlarvae),results/TRICRIlarvaev2b1,22
+TRICRIterrestrial,Amphibia,Triturus cristatus,Triturus cristatus terrestrial (TRICRIterrestrial),results/TRICRIterrestrialv2b5,23
+ANGSPP,Reptilia,Anguis sp.,Anguis sp. (ANGSPP),results/ANGSPPv2b,24
+CORAUS,Reptilia,Coronella austriaca,Coronella austriaca (CORAUS),results/CORAUSv2b1_2014_cv,25
+LACAGI,Reptilia,Lacerta agilis,Lacerta agilis (LACAGI),results/LACAGIv2b,26
+NATNAT,Reptilia,Natrix natrix,Natrix natrix (NATNAT),results/NATNATv2b,27
+VIPBER,Reptilia,Vipera berus,Vipera berus (VIPBER),results/VIPBERv2a5,28
+ZOOVIV,Reptilia,Zootoca vivipara,Zootoca vivipara (ZOOVIV),results/ZOOVIVv3b1,29
