@@ -4,26 +4,26 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>2 HiQBioDiv workflow | HiQBioDiv results: template</title>
+  <title>2 HiQBioDiv workflow | HiQBioDiv results: Mollusca</title>
   <meta name="description" content="<p>Species distribution modelling results and their post-processing for a
-HiQBioDiv taxonomic group: <strong>grupas nosaukums</strong>.</p>" />
+HiQBioDiv taxonomic group: <strong>Mollusca</strong>.</p>" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="2 HiQBioDiv workflow | HiQBioDiv results: template" />
+  <meta property="og:title" content="2 HiQBioDiv workflow | HiQBioDiv results: Mollusca" />
   <meta property="og:type" content="book" />
   
   <meta property="og:description" content="<p>Species distribution modelling results and their post-processing for a
-HiQBioDiv taxonomic group: <strong>grupas nosaukums</strong>.</p>" />
-  <meta name="github-repo" content="HiQBioDiv/HiQBioDiv_SDMs_ResultTemplate" />
+HiQBioDiv taxonomic group: <strong>Mollusca</strong>.</p>" />
+  <meta name="github-repo" content="HiQBioDiv/HiQBioDiv_SDMs_Mollusca" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="2 HiQBioDiv workflow | HiQBioDiv results: template" />
+  <meta name="twitter:title" content="2 HiQBioDiv workflow | HiQBioDiv results: Mollusca" />
   
   <meta name="twitter:description" content="<p>Species distribution modelling results and their post-processing for a
-HiQBioDiv taxonomic group: <strong>grupas nosaukums</strong>.</p>" />
+HiQBioDiv taxonomic group: <strong>Mollusca</strong>.</p>" />
   
 
-<meta name="author" content="Andris Avotins" />
+<meta name="author" content="Andris Avotins, Digna Pilāte, Jānis Ozols, Vita Šakele, Rūta Starka" />
 
 
 <meta name="date" content="2026-01-01" />
@@ -189,7 +189,7 @@ div.csl-indent {
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">HiQBioDiv results: template</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">HiQBioDiv results: Mollusca</a>
           </h1>
         </div>
 
@@ -221,7 +221,7 @@ div.csl-indent {
 <p>Environmental predictors were drawn from a harmonised library of <strong>538 ecogeographical variables (EGVs)</strong> developed for the HiQBioDiv project <span class="citation">(<a href="#ref-AvotinsEtAl2025EGV">Avotins et al. 2025</a>)</span>. The dataset comprises raster layers at 100 m resolution covering the terrestrial territory of Latvia and includes variables describing climate, topography, soils, hydrology, LULC, Earth observation products, landscape composition, configuration and diversity, and related environmental characteristics.</p>
 <p>Many predictors were represented at more than one spatial scale. In addition to values calculated for the 1 ha analysis cell, landscape-level summaries were available for circular neighbourhoods around the analysis cell centre, including radii of 500 m, 1.25 km, 3 km, and 10 km <span class="citation">(<a href="#ref-AvotinsEtAl2025EGV">Avotins et al. 2025</a>)</span>. This multi-scale structure allowed predictor selection to reflect both local environmental conditions and broader landscape context.</p>
 <p>A biologically informed, species-specific subset of EGVs was selected before statistical model fitting. The initial selection considered species ecology, habitat associations, geographic distribution, and characteristic spatial scale. These expert-based selections are published in the <code>EGVtable</code> component of the HiQBioDiv species data repository <span class="citation">(<a href="#ref-StarkaEtAl2026PresenceArticle">Starka, Rūsiņa, et al. 2026</a>; <a href="#ref-StarkaEtAl2026SpeciesDataset">Starka, Auniņa, et al. 2026</a>)</span>.</p>
-<p>The preliminary predictor set was intentionally broad so that subsequent modelling steps could identify the most informative predictors while reducing redundancy and model complexity. For amphibians, the initial species-specific sets contained <strong>156-183 variables - modificējam atbilstoši sugu grupai</strong>, whereas reptile models started with <strong>170-178 variables</strong>. Further screening for variance, collinearity, spatial structure, variable contribution, and permutation importance was carried out during the SDM workflow. This staged reduction was used because strongly correlated predictor sets can complicate ecological interpretation and may reduce robustness when predictor relationships change across space or time <span class="citation">(<a href="#ref-DormannEtAl2013Collinearity">Dormann et al. 2013a</a>; <a href="#ref-FengEtAl2019Collinearity">Feng et al. 2019</a>)</span>.</p>
+<p>The preliminary predictor set was intentionally broad so that subsequent modelling steps could identify the most informative predictors while reducing redundancy and model complexity. For molluscs, the initial species-specific sets contained <strong>129-167 variables</strong>. Further screening for variance, collinearity, spatial structure, variable contribution, and permutation importance was carried out during the SDM workflow. This staged reduction was used because strongly correlated predictor sets can complicate ecological interpretation and may reduce robustness when predictor relationships change across space or time <span class="citation">(<a href="#ref-DormannEtAl2013Collinearity">Dormann et al. 2013a</a>; <a href="#ref-FengEtAl2019Collinearity">Feng et al. 2019</a>)</span>.</p>
 <p>The exact predictors retained for each final model are reported in the corresponding species account and associated model-output files.</p>
 </div>
 <div id="sdms" class="section level2 hasAnchor" number="2.3">
@@ -232,10 +232,13 @@ div.csl-indent {
 <p>Where LULC change filtering was enabled, cumulative LULC change between the year of observation and 2024 was evaluated both within the 1 ha analysis cell and, where applicable, within a home-range-radius neighbourhood.</p></li>
 <li><p><strong>Sampling-effort bias correction.</strong> Sampling-effort bias was addressed with a modified target group approach. target group background correction is commonly used to reduce the effect of geographically biased occurrence sampling in presence-background models <span class="citation">(<a href="#ref-Phillips2009Bias">Phillips et al. 2009</a>; <a href="#ref-Fourcade2014Bias">Fourcade et al. 2014</a>)</span>. Our modification additionally weighted target group information accordingly <strong>modificējam atbilstoši sugu grupai!</strong>:</p>
 <ol style="list-style-type: lower-alpha">
-<li><p>Seasonal overlap in recording activity between the focal species and each target group species was quantified using <code>phenology_overlap_weights()</code>.</p></li>
-<li><p>Overlap between focal species observation activity and grassland habitat inventory dates was quantified using <code>doy_kde_weights()</code>.</p></li>
-<li><p>After applying target group-specific temporal weights, group-specific sampling-density surfaces (effort-bias layer) were generated using <code>kde_surface()</code> with bandwidth respective to species home range. These functions are implemented in the R package <strong>sdmhelpers</strong> <span class="citation">(<a href="#ref-Avotins2026sdmhelpers">Avotins 2026</a>)</span>.</p></li>
-</ol></li>
+<li>Seasonal overlap in recording activity between the focal species and each target group species was quantified using <code>phenology_overlap_weights()</code>.</li>
+</ol>
+<p>Target group of <em>Ena montana</em> and <em>Strigillaria cana</em> included all the mollusc records from dabasdati.lv</p>
+<ol start="2" style="list-style-type: lower-alpha">
+<li>After applying target group-specific temporal weights, group-specific sampling-density surfaces (effort-bias layer) were generated using <code>kde_surface()</code> with bandwidth respective to species home range. These functions are implemented in the R package <strong>sdmhelpers</strong> <span class="citation">(<a href="#ref-Avotins2026sdmhelpers">Avotins 2026</a>)</span>.</li>
+</ol>
+<p><em>Vertigo angustior</em> and <em>Vertigo geyeri</em> were modelled with spatial thinning to 1 observation per kilometer due to special techniques necessary to observe them.</p></li>
 <li><p><strong>Background sampling.</strong> Background locations were sampled from the effort-bias raster, which was treated as a spatial probability surface. To avoid near-zero sampling probabilities, raster values below 10% (selected arbitrarily) of the layer-wide arithmetic mean were raised to that minimum. We then drew 40,000 weighted background locations with the R package <strong>terra</strong>. Environmental combinations occurring at presence locations but absent from the sampled background were subsequently added to the background data so that the calibration data represented the environmental conditions occupied by the species.</p></li>
 <li><p><strong>Initial multicollinearity screening.</strong> Predictor collinearity was screened stepwise using variance inflation factors (VIF). Predictors were retained when VIF did not exceed 10, using a random sample of 10,000 locations with the R package <strong>usdm</strong>. VIF-based screening is a pragmatic way to limit unstable inference caused by strongly correlated predictors, although ecological interpretation and model purpose remain important when choosing among correlated variables <span class="citation">(<a href="#ref-Dormann2013Collinearity">Dormann et al. 2013b</a>)</span>.</p></li>
 <li><p><strong>Spatial autocorrelation assessment.</strong> The spatial structure of the predictor data was examined to determine an appropriate scale for spatially independent model evaluation. Using only predictors retained after VIF screening, the median spatial autocorrelation range was estimated from 30,000 randomly selected locations with <strong>blockCV</strong> <span class="citation">(<a href="#ref-Valavi2019blockCV">Valavi et al. 2019</a>)</span>. <strong>This step was performed only when a sufficient number of presence locations was available.</strong> In general, we fitted and evaluated models with both <code>TrainVal</code> and <code>TrainValTest</code> if at least 30 presence locations were available, and only <code>TrainValTest</code> with more than 50 presence locations after filtering. In cases with less than 30 occurences we used only <code>TrainVal</code> approach.</p></li>
@@ -257,11 +260,7 @@ div.csl-indent {
 <li><p>with all background locations from step 3;</p></li>
 <li><p>with 10,000 randomly selected background locations, to reduce the risk that variable removal decisions were driven by the very large background sample.</p></li>
 </ol></li>
-<li><p><strong>Permutation-based model simplification.</strong> A further simplification step used permutation importance from nine permutations. Predictors with permutation importance below 1% (or species-specifically - 5%) were considered for removal when their exclusion did not reduce TSS. The procedure was implemented in <strong>SDMtune</strong> <span class="citation">(<a href="#ref-Vignali2020SDMtune">Vignali et al. 2020</a>)</span>. Permutation importance thresholds (<strong>šo dzēšam, ja tie netika mainīti vai atbilstoši modificējam</strong>):</p>
-<ol style="list-style-type: lower-alpha">
-<li><p>1% were used for all the <em>Reptilia</em> species.</p></li>
-<li><p>Comparison of 1% and 5% was used for all the <em>Amphibia</em> species.</p></li>
-</ol></li>
+<li><p><strong>Permutation-based model simplification.</strong> A further simplification step used permutation importance from nine permutations. Predictors with permutation importance below 1% were considered for removal when their exclusion did not reduce TSS. The procedure was implemented in <strong>SDMtune</strong> <span class="citation">(<a href="#ref-Vignali2020SDMtune">Vignali et al. 2020</a>)</span>.</p></li>
 <li><p><strong>Predictor importance and marginal responses.</strong> The resulting semi-final cross-validated model was used to characterize predictor effects and importance.</p>
 <ol style="list-style-type: lower-alpha">
 <li><p>Variable importance was quantified with 99 permutations.</p></li>

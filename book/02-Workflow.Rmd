@@ -34,7 +34,7 @@ Many predictors were represented at more than one spatial scale. In addition to 
 
 A biologically informed, species-specific subset of EGVs was selected before statistical model fitting. The initial selection considered species ecology, habitat associations, geographic distribution, and characteristic spatial scale. These expert-based selections are published in the `EGVtable` component of the HiQBioDiv species data repository [@StarkaEtAl2026PresenceArticle; @StarkaEtAl2026SpeciesDataset].
 
-The preliminary predictor set was intentionally broad so that subsequent modelling steps could identify the most informative predictors while reducing redundancy and model complexity. For amphibians, the initial species-specific sets contained **156-183 variables - modificējam atbilstoši sugu grupai**, whereas reptile models started with **170-178 variables**. Further screening for variance, collinearity, spatial structure, variable contribution, and permutation importance was carried out during the SDM workflow. This staged reduction was used because strongly correlated predictor sets can complicate ecological interpretation and may reduce robustness when predictor relationships change across space or time [@DormannEtAl2013Collinearity; @FengEtAl2019Collinearity].
+The preliminary predictor set was intentionally broad so that subsequent modelling steps could identify the most informative predictors while reducing redundancy and model complexity. For molluscs, the initial species-specific sets contained **129-167 variables**. Further screening for variance, collinearity, spatial structure, variable contribution, and permutation importance was carried out during the SDM workflow. This staged reduction was used because strongly correlated predictor sets can complicate ecological interpretation and may reduce robustness when predictor relationships change across space or time [@DormannEtAl2013Collinearity; @FengEtAl2019Collinearity].
 
 The exact predictors retained for each final model are reported in the corresponding species account and associated model-output files.
 
@@ -49,10 +49,14 @@ This chapter describes the standardised workflow used to prepare occurrence data
 2.  **Sampling-effort bias correction.** Sampling-effort bias was addressed with a modified target group approach. target group background correction is commonly used to reduce the effect of geographically biased occurrence sampling in presence-background models [@Phillips2009Bias; @Fourcade2014Bias]. Our modification additionally weighted target group information accordingly **modificējam atbilstoši sugu grupai!**:
 
     a.  Seasonal overlap in recording activity between the focal species and each target group species was quantified using `phenology_overlap_weights()`.
+    
+    Target group of *Ena montana* and *Strigillaria cana* included all the mollusc records from dabasdati.lv
 
-    b.  Overlap between focal species observation activity and grassland habitat inventory dates was quantified using `doy_kde_weights()`.
+    b.  After applying target group-specific temporal weights, group-specific sampling-density surfaces (effort-bias layer) were generated using `kde_surface()` with bandwidth respective to species home range. These functions are implemented in the R package **sdmhelpers** [@Avotins2026sdmhelpers].
+    
+        
+    *Vertigo angustior* and *Vertigo geyeri* were modelled with spatial thinning to 1 observation per kilometer due to special techniques necessary to observe them.
 
-    c.  After applying target group-specific temporal weights, group-specific sampling-density surfaces (effort-bias layer) were generated using `kde_surface()` with bandwidth respective to species home range. These functions are implemented in the R package **sdmhelpers** [@Avotins2026sdmhelpers].
 
 3.  **Background sampling.** Background locations were sampled from the effort-bias raster, which was treated as a spatial probability surface. To avoid near-zero sampling probabilities, raster values below 10% (selected arbitrarily) of the layer-wide arithmetic mean were raised to that minimum. We then drew 40,000 weighted background locations with the R package **terra**. Environmental combinations occurring at presence locations but absent from the sampled background were subsequently added to the background data so that the calibration data represented the environmental conditions occupied by the species.
 
@@ -88,11 +92,7 @@ This chapter describes the standardised workflow used to prepare occurrence data
 
     b.  with 10,000 randomly selected background locations, to reduce the risk that variable removal decisions were driven by the very large background sample.
 
-9.  **Permutation-based model simplification.** A further simplification step used permutation importance from nine permutations. Predictors with permutation importance below 1% (or species-specifically - 5%) were considered for removal when their exclusion did not reduce TSS. The procedure was implemented in **SDMtune** [@Vignali2020SDMtune]. Permutation importance thresholds (**šo dzēšam, ja tie netika mainīti vai atbilstoši modificējam**):
-
-    a.  1% were used for all the *Reptilia* species.
-
-    b.  Comparison of 1% and 5% was used for all the *Amphibia* species.
+9.  **Permutation-based model simplification.** A further simplification step used permutation importance from nine permutations. Predictors with permutation importance below 1% were considered for removal when their exclusion did not reduce TSS. The procedure was implemented in **SDMtune** [@Vignali2020SDMtune]. 
 
 10. **Predictor importance and marginal responses.** The resulting semi-final cross-validated model was used to characterize predictor effects and importance.
 

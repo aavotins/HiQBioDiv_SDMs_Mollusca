@@ -1,6 +1,6 @@
 ---
-title: "HiQBioDiv results: template"
-author: "Andris Avotins"
+title: "HiQBioDiv results: Mollusca"
+author: "Andris Avotins, Digna Pilāte, Jānis Ozols, Vita Šakele, Rūta Starka"
 date: "2026"
 site: bookdown::bookdown_site
 documentclass: book
@@ -8,15 +8,15 @@ classoption: openany
 bibliography: [refs.bib, book.bib, packages.bib, sdm-methods.bib, presences-egvs.bib, associations-prioritization.bib]
 description: |
   Species distribution modelling results and their post-processing for a 
-  HiQBioDiv taxonomic group: **grupas nosaukums**.
+  HiQBioDiv taxonomic group: **Mollusca**.
 link-citations: yes
-github-repo: HiQBioDiv/HiQBioDiv_SDMs_ResultTemplate
+github-repo: HiQBioDiv/HiQBioDiv_SDMs_Mollusca
 ---
 
 # About {-}
 
 This book presents species distribution modelling results and their subsequent 
-analyses for the HiQBioDiv taxonomic group: **grupas nosaukums**. It provides a 
+analyses for the HiQBioDiv taxonomic group: **Mollusca**. It provides a 
 harmonised scientific and technical reference for understanding species–environment 
 relationships, evaluating the spatial distribution of predicted habitat suitability, 
 and supporting evidence-based biodiversity conservation and management in Latvia.
@@ -95,7 +95,7 @@ does it replace targeted field surveys or formal conservation assessments.
 This book primarily serves as an accessible and documented presentation of the 
 modelling results. The accompanying figures, tables, georeferenced spatial datasets 
 and associated metadata are available in 
-the [taxonomic group-specific Zenodo repository](https://zenodo.org/communities/hiqbiodiv/records?q=&l=list&p=1&s=10&sort=newest). 
+the [taxonomic group-specific Zenodo repository](https://zenodo.org/records/25008799). 
 These resources facilitate further analyses, integration with other 
 spatial datasets and reuse in research and practical conservation planning.
 

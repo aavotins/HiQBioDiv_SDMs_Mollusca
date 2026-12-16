@@ -57,4 +57,4 @@ performance, expert assessment, and conservation-prioritisation outcomes rather
 than differences in reporting format.
 
 All the results (figures, tables and georeferenced files) are available at 
-[taxonomic group-specific Zenodo repository](https://zenodo.org/communities/hiqbiodiv/records?q=&l=list&p=1&s=10&sort=newest).
+[taxonomic group-specific Zenodo repository](https://zenodo.org/records/25008799).
