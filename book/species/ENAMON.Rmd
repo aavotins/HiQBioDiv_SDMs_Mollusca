@@ -20,7 +20,9 @@ render_expert_scores(species_result)
 <!-- BEGIN USER:expert_evaluation -->
 
 
+
 The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no apparent ecological inconsistencies. The habitat suitability map is the most satisfactory among the evaluated model versions, with plausible areas of low suitability and reduced, although still apparent, overprediction associated with water bodies. However, high suitability is predicted in some areas where the species is known to be absent, notably the Gauja valley between Sigulda and Līgatne. Such discrepancies may reflect unaccounted-for microclimatic conditions associated with ravines, slopes and river valleys. Overall, the model is ecologically credible, but remaining spatial inconsistencies warrant caution when interpreting single-species conservation prioritisation results.
+
 
 
 <!-- END USER:expert_evaluation -->
@@ -35,6 +37,7 @@ render_prioritization_summary(species_result)
 ### Model development history {-}
 
 <!-- BEGIN USER:version_evolution -->
+
 
 
 The following diagram describes version evolution during modelling. 
@@ -218,6 +221,7 @@ if (knitr::is_html_output()) {
 - EGVs excluded:
 
   - egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+
 
 
 

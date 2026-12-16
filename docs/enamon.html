@@ -212,6 +212,7 @@ div.csl-indent {
 <li><strong>Applicability score:</strong> 3 (moderate applicability)</li>
 </ul>
 <!-- BEGIN USER:expert_evaluation -->
+<p>The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no apparent ecological inconsistencies. The habitat suitability map is the most satisfactory among the evaluated model versions, with plausible areas of low suitability and reduced, although still apparent, overprediction associated with water bodies. However, high suitability is predicted in some areas where the species is known to be absent, notably the Gauja valley between Sigulda and Līgatne. Such discrepancies may reflect unaccounted-for microclimatic conditions associated with ravines, slopes and river valleys. Overall, the model is ecologically credible, but remaining spatial inconsistencies warrant caution when interpreting single-species conservation prioritisation results.</p>
 <!-- END USER:expert_evaluation -->
 </div>
 <div id="statistical-evaluation" class="section level3 unnumbered hasAnchor">
@@ -236,7 +237,47 @@ div.csl-indent {
 <div id="model-development-history" class="section level3 unnumbered hasAnchor">
 <h3>Model development history<a href="enamon.html#model-development-history" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <!-- BEGIN USER:version_evolution -->
-<p>Describe model-version changes here. R chunks may be included in this block.</p>
+<p>The following diagram describes version evolution during modelling.
+Colour codes:</p>
+<ul>
+<li><p><strong>white</strong>: branch in version evolution from the initial EGV selection up
+until the best version;</p></li>
+<li><p><strong>green</strong>: the final version;</p></li>
+<li><p><strong>grey</strong>: other versions.</p></li>
+</ul>
+<p>All the modifications leading to the final model version are described below the
+diagram.</p>
+<p><img src="figures/version_evolution/ENAMON_version_evolution.svg" alt="" width="100%" /></p>
+<p><strong>cv_v0c1_CE -&gt; cv_v1c1</strong></p>
+<ul>
+<li><p>EGVs excluded:</p>
+<ul>
+<li><p>egv_423: (General_ForestsWithoutInventory_cell.tif) Fractional cover of Forests Without Inventory within the analysis cell (1 ha)</p></li>
+<li><p>egv_424: (General_ForestsWithoutInventory_r500.tif) Fractional cover of Forests Without Inventory within the 0.5 km landscape</p></li>
+<li><p>egv_425: (General_ForestsWithoutInventory_r1250.tif) Fractional cover of Forests Without Inventory within the 1.25 km landscape</p></li>
+<li><p>egv_454: (General_TreesOutsideForests_cell.tif) Fractional cover of Tree covered areas Outside Forests within the analysis cell (1 ha)</p></li>
+<li><p>egv_455: (General_TreesOutsideForests_r500.tif) Fractional cover of Tree covered areas Outside Forests within the 0.5 km landscape</p></li>
+<li><p>egv_456: (General_TreesOutsideForests_r1250.tif) Fractional cover of Tree covered areas Outside Forests within the 1.25 km landscape</p></li>
+</ul></li>
+<li><p>EGVs included:</p>
+<ul>
+<li>egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)</li>
+</ul></li>
+</ul>
+<p><strong>cv_v1c1 -&gt; cv_v2c1</strong></p>
+<ul>
+<li><p>EGVs excluded:</p>
+<ul>
+<li>egv_096: (Distance_Water_cell.tif) Distance to Waterbodies, average within the analysis cell (1 ha)</li>
+</ul></li>
+</ul>
+<p><strong>cv_v2c1 -&gt; cv_v3c1</strong></p>
+<ul>
+<li><p>EGVs excluded:</p>
+<ul>
+<li>egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)</li>
+</ul></li>
+</ul>
 <!-- END USER:version_evolution -->
 </div>
 <div id="habitat-suitability" class="section level2 unnumbered hasAnchor">
