@@ -104,7 +104,7 @@
 <g id="node11" class="node">
 <title>v0c1_CE</title>
 <path fill="#407f40" stroke="#000000" d="M300.8548,-98C300.8548,-98 187.4642,-98 187.4642,-98 181.4642,-98 175.4642,-92 175.4642,-86 175.4642,-86 175.4642,-66 175.4642,-66 175.4642,-60 181.4642,-54 187.4642,-54 187.4642,-54 300.8548,-54 300.8548,-54 306.8548,-54 312.8548,-60 312.8548,-66 312.8548,-66 312.8548,-86 312.8548,-86 312.8548,-92 306.8548,-98 300.8548,-98"/>
-<text text-anchor="middle" x="244.1595" y="-67" font-family="Helvetica,sans-Serif" font-size="30.00" fill="#000000">v0c1_CE</text>
+<text text-anchor="middle" x="244.1595" y="-67" font-family="Helvetica,sans-Serif" font-size="30.00" fill="#ffffff">v0c1_CE</text>
 </g>
 <!-- sp&#45;&gt;v0c1_CE -->
 <g id="edge9" class="edge">

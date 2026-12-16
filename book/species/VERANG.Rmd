@@ -21,7 +21,9 @@ render_expert_scores(species_result)
 
 
 
+
 The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Areas of low predicted suitability agree with current knowledge of the species’ distribution, while high-suitability areas correspond well to known habitats and recent occurrence records, notably around Lakes Engure and Sita, Krustkalni and Teiči. However, not all predicted areas of high suitability have been field-verified, and local habitat conditions and management history may influence actual species occurrence. The habitat suitability map is considered suitable for conservation planning when used alongside other ecological information.
+
 
 
 
@@ -38,6 +40,7 @@ render_prioritization_summary(species_result)
 ### Model development history {-}
 
 <!-- BEGIN USER:version_evolution -->
+
 
 
 
@@ -100,7 +103,7 @@ bombom_shema="digraph flowchart {
   }
   
     # node type: previous-best
-  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=black, fillcolor='#407F40'];{
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=white, fillcolor='#407F40'];{
   node [label='cv_v1b1']; cv_v1b1;
   }
   
@@ -183,6 +186,7 @@ if (knitr::is_html_output()) {
 - EGVs included:
 
   - egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+
 
 
 

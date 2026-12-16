@@ -126,7 +126,7 @@
 <g id="node14" class="node">
 <title>v1b1</title>
 <path fill="#407f40" stroke="#000000" d="M491.456,-160C491.456,-160 434.394,-160 434.394,-160 428.394,-160 422.394,-154 422.394,-148 422.394,-148 422.394,-128 422.394,-128 422.394,-122 428.394,-116 434.394,-116 434.394,-116 491.456,-116 491.456,-116 497.456,-116 503.456,-122 503.456,-128 503.456,-128 503.456,-148 503.456,-148 503.456,-154 497.456,-160 491.456,-160"/>
-<text text-anchor="middle" x="462.925" y="-129" font-family="Helvetica,sans-Serif" font-size="30.00" fill="#000000">v1b1</text>
+<text text-anchor="middle" x="462.925" y="-129" font-family="Helvetica,sans-Serif" font-size="30.00" fill="#ffffff">v1b1</text>
 </g>
 <!-- v0b1_CE&#45;&gt;v1b1 -->
 <g id="edge10" class="edge">

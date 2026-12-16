@@ -1,0 +1,1926 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  openany]{book}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% ============================================================
+% HiQBioDiv Bookdown PDF preamble
+% XeLaTeX
+% ============================================================
+
+
+% ------------------------------------------------------------
+% Page layout
+% ------------------------------------------------------------
+
+\usepackage[
+  a4paper,
+  left=3cm,
+  right=3cm,
+  top=2cm,
+  bottom=2cm
+]{geometry}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+
+
+% ------------------------------------------------------------
+% Fonts
+% ------------------------------------------------------------
+
+\usepackage{fontspec}
+
+\XeTeXinputnormalization=1
+
+\defaultfontfeatures{
+  Ligatures=TeX,
+  Scale=MatchLowercase
+}
+
+\IfFontExistsTF{TeX Gyre Termes}
+  {\setmainfont{TeX Gyre Termes}}
+  {\setmainfont{Times New Roman}}
+
+\IfFontExistsTF{TeX Gyre Heros}
+  {\setsansfont{TeX Gyre Heros}}
+  {\setsansfont{Arial}}
+
+\IfFontExistsTF{DejaVu Sans Mono}
+  {\setmonofont{DejaVu Sans Mono}}
+  {
+    \IfFontExistsTF{Menlo}
+      {\setmonofont{Menlo}}
+      {\setmonofont{Latin Modern Mono}}
+  }
+
+
+% ------------------------------------------------------------
+% Colours
+% ------------------------------------------------------------
+
+\usepackage{xcolor}
+
+\definecolor{linkblue}{HTML}{0645AD}
+\definecolor{codebg}{HTML}{F7F7F7}
+\definecolor{codeline}{HTML}{E0E0E0}
+
+
+% ------------------------------------------------------------
+% Hyperlinks
+% ------------------------------------------------------------
+
+\PassOptionsToPackage{unicode=true}{hyperref}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\urlstyle{same}
+
+\hypersetup{
+  colorlinks=true,
+  linktoc=all,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue
+}
+
+
+% ------------------------------------------------------------
+% External links:
+% blue + underlined
+%
+% Internal links and citations:
+% blue, without underline
+% ------------------------------------------------------------
+
+\usepackage[normalem]{ulem}
+
+\renewcommand{\ULdepth}{1.2pt}
+\renewcommand{\ULthickness}{0.6pt}
+
+% Prevent formatting commands from appearing in PDF bookmarks
+\pdfstringdefDisableCommands{
+  \def\uline#1{#1}
+  \def\textcolor#1#2{#2}
+}
+
+\makeatletter
+
+% Formatting helpers
+\DeclareRobustCommand{\EGV@ulineblue}[1]{%
+  \begingroup
+  \color{linkblue}\uline{#1}%
+  \endgroup
+}
+
+\DeclareRobustCommand{\EGV@blue}[1]{%
+  \begingroup
+  \color{linkblue}#1%
+  \endgroup
+}
+
+% External links
+\let\EGV@oldhref\href
+\renewcommand{\href}[2]{%
+  \EGV@oldhref{#1}{\EGV@ulineblue{#2}}%
+}
+
+\let\EGV@oldurl\url
+\renewcommand{\url}[1]{%
+  \EGV@ulineblue{\EGV@oldurl{#1}}%
+}
+
+% Used by link-code Lua filter, if enabled
+\newcommand{\linkcode}[2]{%
+  \href{#2}{\texttt{#1}}%
+}
+
+% Internal links
+\let\EGV@oldhyperref\hyperref
+\renewcommand{\hyperref}[2][]{%
+  \EGV@oldhyperref[#1]{\EGV@blue{#2}}%
+}
+
+\let\EGV@oldhyperlink\hyperlink
+\renewcommand{\hyperlink}[2]{%
+  \EGV@oldhyperlink{#1}{\EGV@blue{#2}}%
+}
+
+\let\EGV@oldref\ref
+\renewcommand{\ref}[1]{%
+  \EGV@blue{\EGV@oldref{#1}}%
+}
+
+\let\EGV@oldpageref\pageref
+\renewcommand{\pageref}[1]{%
+  \EGV@blue{\EGV@oldpageref{#1}}%
+}
+
+\@ifundefined{autoref}{}{%
+  \let\EGV@oldautoref\autoref
+  \renewcommand{\autoref}[1]{%
+    \EGV@blue{\EGV@oldautoref{#1}}%
+  }%
+}
+
+\makeatother
+
+
+% ------------------------------------------------------------
+% Unicode superscripts and subscripts
+% ------------------------------------------------------------
+
+\usepackage{newunicodechar}
+
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{³}{\textsuperscript{3}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}
+\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{⁸}{\textsuperscript{8}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+\newunicodechar{⁺}{\textsuperscript{+}}
+\newunicodechar{⁻}{\textsuperscript{-}}
+
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}
+\newunicodechar{₃}{\textsubscript{3}}
+\newunicodechar{₄}{\textsubscript{4}}
+\newunicodechar{₅}{\textsubscript{5}}
+\newunicodechar{₆}{\textsubscript{6}}
+\newunicodechar{₇}{\textsubscript{7}}
+\newunicodechar{₈}{\textsubscript{8}}
+\newunicodechar{₉}{\textsubscript{9}}
+\newunicodechar{₊}{\textsubscript{+}}
+\newunicodechar{₋}{\textsubscript{-}}
+
+
+% ------------------------------------------------------------
+% Pandoc / Bookdown code blocks
+%
+% Use fvextra rather than listings.
+% This works correctly with XeLaTeX and Unicode.
+% ------------------------------------------------------------
+
+\usepackage{fvextra}
+
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{
+  breaklines=true,
+  breakanywhere=true,
+  breaksymbol=\tiny\ensuremath{\hookrightarrow},
+  commandchars=\\\{\},
+  showtabs=false,
+  showspaces=false,
+  fontsize=\small,
+  baselinestretch=1.0,
+  formatcom=\ttfamily,
+  frame=single,
+  rulecolor=\color{codeline},
+  framerule=0.4pt,
+  framesep=6pt,
+  bgcolor=codebg
+}
+
+% Prevent Pandoc's Shaded environment from adding another box
+\makeatletter
+\@ifundefined{Shaded}{}{%
+  \renewenvironment{Shaded}
+    {\ignorespaces}
+    {\unskip}%
+}
+\makeatother
+
+
+% ------------------------------------------------------------
+% Inline code
+% ------------------------------------------------------------
+
+\let\OldTexttt\texttt
+
+\renewcommand{\texttt}[1]{%
+  \OldTexttt{\small #1}%
+}
+
+
+% ------------------------------------------------------------
+% Page numbering
+% ------------------------------------------------------------
+
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\headheight}{14pt}
+
+
+% ------------------------------------------------------------
+% Pandoc helpers
+% ------------------------------------------------------------
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+}
+
+
+% ------------------------------------------------------------
+% Help LaTeX deal with long text and URLs
+% ------------------------------------------------------------
+
+\setlength{\emergencystretch}{3em}
+\sloppy
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={HiQBioDiv results: Mollusca},
+  pdfauthor={Andris Avotins, Digna Pilāte, Jānis Ozols, Vita Šakele, Rūta Starka},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{HiQBioDiv results: Mollusca}
+\author{Andris Avotins, Digna Pilāte, Jānis Ozols, Vita Šakele, Rūta Starka}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+\chapter*{About}\label{about}
+\addcontentsline{toc}{chapter}{About}
+
+This book presents species distribution modelling results and their subsequent
+analyses for the HiQBioDiv taxonomic group: \textbf{Mollusca}. It provides a
+harmonised scientific and technical reference for understanding species--environment
+relationships, evaluating the spatial distribution of predicted habitat suitability,
+and supporting evidence-based biodiversity conservation and management in Latvia.
+
+\section*{Contents and organisation}\label{contents-and-organisation}
+\addcontentsline{toc}{section}{Contents and organisation}
+
+In the context of this document, species distribution modelling (SDM) is used
+synonymously with habitat suitability modelling (HSM), reflecting the primary
+objective of estimating the relative environmental suitability of locations for
+individual species, ecological niches or life stages.
+
+The document introduces the terminology and methodological framework used
+throughout the HiQBioDiv project, followed by individual species accounts
+presented in a standardised format. Each account provides, where available:
+
+\begin{itemize}
+\item
+  a description of the final model, including data partitioning, sampling-bias
+  treatment and observation filtering;
+\item
+  statistical evaluation of model performance, including comparisons with null
+  models and spatially independent testing on withheld data where applicable;
+\item
+  expert assessment of ecological interpretability, spatial prediction quality
+  and applicability to conservation planning;
+\item
+  documentation of model-version development and the principal modifications
+  leading to the selected final model;
+\item
+  continuous habitat suitability maps and commonly used thresholds with expected
+  misclassification rates;
+\item
+  environmental predictor importance and marginal response functions explaining
+  what forms the habitat suitability;
+\item
+  associations between predicted habitat suitability and land use/land cover (LULC),
+  conservation regimes, Natura 2000 areas and EU protected habitats;
+\item
+  single-species spatial conservation prioritisation, accounting for habitat
+  suitability and spatial connectivity.
+\end{itemize}
+
+\section*{Intended use and limitations}\label{intended-use-and-limitations}
+\addcontentsline{toc}{section}{Intended use and limitations}
+
+This document is primarily intended for species experts, ecologists, conservation
+practitioners, environmental authorities, spatial planners and researchers involved
+in biodiversity assessment, conservation planning and land management. It also serves
+as a reference for environmental impact assessments, identification of potential
+survey locations, evaluation of conservation-area coverage and development of
+multi-species conservation strategies.
+
+The presented habitat suitability maps are model-based predictions and should not
+be interpreted as inventories of confirmed species occurrences, \textbf{direct} estimates
+of occupancy probability, population abundance or population density. Similarly,
+areas of low predicted suitability do not necessarily indicate species absence, and
+areas of high predicted suitability do not guarantee species presence. The associations
+derived from habitat suitability maps describe spatial relationships between predicted
+suitability and environmental or conservation categories. They do not necessarily
+demonstrate behavioural habitat selection or causal ecological relationships.
+The conservation prioritisation results identify areas of relative importance
+under the specified modelling assumptions and conservation objectives. They
+represent one component of the evidence required for conservation decision-making
+rather than \textbf{definitive} recommendations for establishing protected areas,
+changing conservation regimes or implementing site-specific management measures.
+
+The applicability of individual models varies across species and is influenced by
+the availability and quality of occurrence records, environmental predictors,
+species ecology and methodological limitations. Statistical evaluation and expert
+assessment should therefore be considered jointly when interpreting and applying the
+results. The presented outputs should be used alongside other available ecological
+information, field observations and relevant expert knowledge.
+
+This document is not intended to provide a comprehensive account of species
+ecology, population status, conservation status or management requirements, nor
+does it replace targeted field surveys or formal conservation assessments.
+
+\section*{Data availability}\label{data-availability}
+\addcontentsline{toc}{section}{Data availability}
+
+This book primarily serves as an accessible and documented presentation of the
+modelling results. The accompanying figures, tables, georeferenced spatial datasets
+and associated metadata are available in
+the \href{https://zenodo.org/records/25008799}{taxonomic group-specific Zenodo repository}.
+These resources facilitate further analyses, integration with other
+spatial datasets and reuse in research and practical conservation planning.
+
+\section*{Funding}\label{funding}
+\addcontentsline{toc}{section}{Funding}
+
+This research was conducted within the project ``HiQBioDiv: High-resolution
+quantification of biodiversity for conservation and management''
+(No.~VPP-VARAM-Daba-2024/1-0002), funded by the Latvian Ministry of Smart
+Administration and Regional Development.
+
+\chapter{Terminology and acronyms}\label{terminology-and-acronyms}
+
+This chapter defines the principal abbreviations and methodological terms used
+throughout the workflow and species accounts.
+
+\section*{Acronyms and abbreviations}\label{acronyms-and-abbreviations}
+\addcontentsline{toc}{section}{Acronyms and abbreviations}
+
+\begin{description}
+\tightlist
+\item[\textbf{AUC - Area Under the Receiver Operating Characteristic Curve}]
+A threshold-independent discrimination metric describing the ability of a
+model to rank occurrence locations above background locations. AUC ranges from 0
+to 1, with 0.5 indicating discrimination equivalent to random expectation and 1
+indicating perfect discrimination. Values below 0.5 indicate discrimination worse
+than random expectation. In presence-background models, it is sensitive to the
+extent and composition of the background region (\citeproc{ref-Lobo2008AUC}{Lobo et al. 2008}).
+\item[\textbf{CBI - Continuous Boyce Index}]
+A presence-only model evaluation metric assessing whether the frequency of
+observed occurrences relative to their expected frequency increases with predicted
+habitat suitability. Values
+range from -1 to 1. Positive values indicate agreement between model predictions
+and occurrence data, values near 0 indicate expectation of little or no monotonic
+relationship, and negative values indicate that occurrences are disproportionately
+concentrated in areas of lower predicted suitability (\citeproc{ref-Hirzel2006Boyce}{Hirzel et al. 2006}).
+\item[\textbf{EGV - Ecogeographical variable}]
+An environmental predictor used in habitat suitability modelling. EGVs used in
+this project describe climate, topography, soils, hydrology, land use/land cover,
+Earth observation products, landscape structure, and other
+environmental characteristics. Many EGVs are available at several spatial scales.
+\item[\textbf{HSM - Habitat suitability model}]
+Refers to the fitted model describing environmental
+suitability. Used synonymously with species distribution moldelling (SDM).
+\item[\textbf{LULC - Land use/land cover}]
+Classification of the terrestrial surface according to land use/land cover
+characteristics. LULC information is used both to characterise environmental conditions and
+to evaluate changes occurring between the year of a species observation and 2024.
+\item[\textbf{ORMTP - Minimum-training-presence omission rate}]
+The proportion of evaluation occurrences receiving predictions below the minimum
+suitability predicted for any training occurrence. Training omission is zero by
+definition. Values above zero indicate that some evaluation occurrences receive
+suitability values below all training occurrences (\citeproc{ref-Kass2021ENMeval}{Kass et al. 2021}).
+\item[\textbf{OR10 - 10-th percentile training omission rate}]
+The proportion of evaluation occurrences falling below the suitability threshold
+defined by the 10th percentile of predictions at training occurrences. Values
+around 0.10 are expected by construction for training data; substantially higher
+omission rates in the evaluation data indicate that a larger proportion of withheld
+occurrences receive suitability values below the selected threshold (\citeproc{ref-Kass2021ENMeval}{Kass et al. 2021}).
+\item[\textbf{SDM - Species distribution model}]
+A statistical model relating species occurrence information to environmental
+predictors to estimate the relative suitability of locations for a species. In
+this book, SDMs are presence-background Maxent models unless stated otherwise.
+\item[\textbf{TrainVal (training and validation)}]
+A modelling scheme in which all selected
+occurrence and background data are used for model development and evaluation through
+four-fold spatial block cross-validation. The final model is fitted using all these
+data. No separate independent test dataset is withheld.
+\item[\textbf{TrainValTest (training, validation and independent testing)}]
+A modelling scheme in which occurrence and background data are partitioned
+into a model-development dataset and a spatially independent test dataset. Model
+development, including hyperparameter tuning and variable selection, relies on
+four-fold spatial block cross-validation within the model-development dataset.
+The withheld test dataset is subsequently used to evaluate the predictive
+performance of the final model.
+\item[\textbf{TSS - True Skill Statistic}]
+A threshold-dependent discrimination metric calculated as
+sensitivity + specificity - 1. TSS ranges from -1 to 1, with 1 indicating perfect
+discrimination, 0 indicating no discriminatory skill at the selected threshold
+and negative values indicating discrimination worse than random expectation.
+Independent-test TSS is calculated using a
+threshold selected from the training data and then applied unchanged to the
+independent test data (\citeproc{ref-Allouche2006TSS}{Allouche et al. 2006}).
+\item[\textbf{VIF - Variance Inflation Factor}]
+A diagnostic measure of multicollinearity among predictor variables. VIF
+quantifies how strongly the variance of a predictor's estimated coefficient is
+inflated because that predictor can be explained by other predictors in the model.
+Larger values indicate stronger multicollinearity. In this workflow, predictors
+with VIF \textgreater{} 10 were removed during the initial screening step with a stepwise
+procedure (\citeproc{ref-DormannEtAl2013Collinearity}{Dormann et al. 2013a}).
+\end{description}
+
+\section*{Key terminology}\label{key-terminology}
+\addcontentsline{toc}{section}{Key terminology}
+
+\begin{description}
+\tightlist
+\item[\textbf{Analysis cell}]
+The basic spatial unit used for modelling. The principal analysis grid has a
+resolution of 100 m × 100 m, corresponding to an area of 1 ha.
+\item[\textbf{Apparent population}]
+A relative proxy derived from the amount of habitat suitability retained along
+the Zonation priority ranking. Because continuous habitat suitability, rather than
+abundance, is used as the biodiversity feature, this quantity should not be
+interpreted as an estimate of actual population size.
+\item[\textbf{Association}]
+In this book, a descriptive relationship between predicted habitat suitability
+and a land use, habitat, Natura 2000, or conservation-regime category. Association
+does not imply a causal effect or behavioural habitat selection.
+\item[\textbf{Background location}]
+A location sampled from the defined modelling region and used to characterise
+environmental conditions against which species occurrences are contrasted. Background locations are not
+assumed to represent confirmed species absences.
+\item[\textbf{Bias layer / effort-bias layer}]
+A raster representing estimated spatial variation in observation or sampling effort. It is
+used as a probability surface when sampling background locations so that background
+sampling better reflects the spatial structure of species-recording effort.
+\item[\textbf{CAZMAX}]
+The Zonation marginal-loss rule used for the single-species prioritisation
+analyses in this book. It determines how the conservation value lost when cells
+are removed contributes to the hierarchical ranking of sites.
+\item[\textbf{Cloglog suitability}]
+The complementary log-log (cloglog) output of Maxent, interpreted in this
+workflow as a continuous measure of relative habitat suitability. Values range
+from 0 to 1 and are used as the principal
+continuous habitat suitability output in this workflow.
+\item[\textbf{Conservation-priority rank}]
+The continuous rank produced by Zonation, ranging from low-ranking to
+highest-ranking cells. Values approaching 1 identify cells with the greatest
+relative contribution to the specified single-species conservation objective.
+\item[\textbf{Continuous relative suitability index}]
+An index describing whether predicted habitat suitability is disproportionately
+concentrated within a land use/land cover, habitat, or conservation category relative to
+the area occupied by that category. It is calculated as the proportion of total
+predicted suitability occurring in a category divided by the proportion of
+the total area represented by that category. A value of 1 indicates proportional
+representation, values above 1 indicate disproportionately high predicted
+suitability, and values below 1 indicate disproportionately low predicted suitability.
+\item[\textbf{Cross-validation}]
+Evaluation in which subsets of the calibration data are withheld from model
+fitting and used for validation. Spatial cross-validation is used
+so that training and validation observations are geographically separated assigning
+them to spatially defined training and validation partitions.
+\item[\textbf{Extinction-risk proxy}]
+A prioritisation-derived measure calculated from the proportion of apparent
+population remaining along the Zonation ranking. It represents relative loss risk
+under the prioritisation framework and must not be interpreted as a demographic
+extinction probability or an IUCN extinction-risk estimate.
+\item[\textbf{Independent test set}]
+Spatially separated occurrence and background data withheld from model fitting,
+hyperparameter tuning and variable selection for a given model version, and used
+to evaluate its predictive performance beyond the training dataset. Models
+designated \texttt{TrainVal} do not contain an independent test set, whereas \texttt{TrainValTest}
+models do.
+\item[\textbf{Marginal response}]
+The predicted relationship between habitat suitability and one environmental
+predictor while the remaining predictors are held at fixed values, here generally
+their arithmetic means. Marginal responses are used for ecological interpretation
+but should be interpreted cautiously when predictors are correlated.
+\item[\textbf{Maxent}]
+AA maximum-entropy modelling approach implemented in this workflow using the R
+package \texttt{maxnet} to estimate relative habitat suitability from occurrence and
+background data and environmental predictors. Model complexity
+is controlled through feature classes and regularisation.
+\item[\textbf{Null model}]
+A model generated after randomisation of occurrence information and used to
+establish the level of model performance expected by chance. Empirical evaluation
+metrics are compared with distributions obtained from repeated null models.
+\item[\textbf{Permutation importance}]
+A measure of predictor importance calculated by randomly permuting the values
+of a predictor across occurrence and background locations and quantifying the
+resulting decrease in AUC. The resulting importance values are normalised to percentages.
+Larger decreases indicate a greater contribution of that predictor to model predictions.
+\item[\textbf{Preference}]
+This term is avoided where possible in the interpretation of model-derived
+habitat associations because predicted habitat suitability does not directly
+measure behavioural selection. Where retained in internal variable names or
+historical outputs, \emph{preference} refers to the continuous relative suitability
+index rather than demonstrated habitat preference.
+\item[\textbf{Presence location}]
+A spatially referenced record indicating that the focal species was observed
+at a location. Presence records are subjected to reliability, spatial, temporal,
+and, where applicable, LULC-change filtering before modelling.
+\item[\textbf{Primary priority area}]
+The highest-priority portion of the landscape identified from the single-species
+Zonation performance curves. In this workflow, its threshold is selected near
+the point where the apparent-population and extinction-risk-proxy curves are closest.
+\item[\textbf{Secondary priority area}]
+A broader candidate conservation-priority area derived from the Zonation
+performance curve and the proportion of total suitability retained above the
+selected habitat suitability threshold. It is reported only when it encompasses
+a larger area than the primary priority area.
+\item[\textbf{Sensitivity}]
+The proportion of occurrence locations with predicted habitat suitability equal
+to or greater than a specified threshold.
+\item[\textbf{Specificity}]
+The proportion of background locations with predicted habitat suitability below
+a specified threshold. In presence-background modelling, specificity
+refers to discrimination against sampled background rather than confirmed species
+absences.
+\item[\textbf{Spatial autocorrelation}]
+Statistical dependence among observations or environmental values as a function
+of their spatial proximity. Positive spatial autocorrelation describes the tendency
+for environmental conditions or observations at nearby locations to be more similar
+than those farther apart. Conversely, negative spatial autocorrelation occurs when
+nearby values tend to be more dissimilar than expected under spatial independence.
+Its estimated range is used to inform the spatial scale of data partitioning and model evaluation.
+\item[\textbf{Target group approach}]
+A method for reducing sampling-bias effects by using occurrence records from a
+group of similarly surveyed species to approximate the spatial distribution of
+recording effort. In this project, target group information can additionally be weighted
+according to temporal overlap in recording activity.
+\item[\textbf{Threshold}]
+A selected value of continuous habitat suitability used to distinguish areas
+classified as suitable from those classified as unsuitable, or to calculate
+threshold-dependent evaluation statistics. Different threshold-selection criteria
+are reported because they serve different purposes.
+\item[\textbf{Training data}]
+Occurrence and background data used to estimate model parameters. During
+cross-validation, training data exclude the respective validation fold.
+\item[\textbf{Validation data}]
+Temporarily withheld subsets of the model-development dataset used during
+spatial cross-validation to evaluate model performance and inform model
+development and selection.
+\item[\textbf{Zonation / Zonation 5}]
+Spatial conservation-prioritisation software used to rank landscape cells
+according to their contribution to conservation objectives. In this project,
+Zonation is applied separately to each species before subsequent multi-species
+prioritisation.
+\end{description}
+
+\chapter{HiQBioDiv workflow}\label{workflow}
+
+The HiQBioDiv workflow consists of five stages:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Preparation of species occurrence data
+\item
+  Preparation and species-specific selection of ecogeographical variables (environmental predictors)
+\item
+  Habitat suitability modelling
+\item
+  Associations of predicted habitat suitability with LULC classes, conservation regimes and EU protected habitats
+\item
+  Spatial (site) prioritisation for species conservation
+\end{enumerate}
+
+Every step is described in detail below.
+
+\section{Occurrence records}\label{presences}
+
+Species occurrence data were compiled for the 2016-2024 period from three principal sources. First, we used records held in the Nature Data Management System \textbf{OZOLS}, maintained by the Nature Conservation Agency of the Republic of Latvia. OZOLS integrates biodiversity monitoring information and records on protected species, habitats, protected areas, and other data relevant to nature conservation (\citeproc{ref-NatureConservationAgency2020OZOLS}{Nature Conservation Agency of the Republic of Latvia 2020}). These data included observations collected through the national monitoring programme and species surveys undertaken during the preparation of nature conservation plans and different projects.
+
+Second, we incorporated observations from the Latvian citizen-science geoportal \textbf{DabasDati.lv} (\citeproc{ref-DabasDati2026}{DabasDati.lv 2026}). Records from this source were screened before modelling; where supporting photographs, video, or acoustic material were available, these were used to verify species identification, and records considered uncertain were excluded.
+
+Third, the dataset was supplemented with unpublished observations contributed by species experts and different project databases. These records were subjected to the same expert-review and spatial-filtering procedures as observations obtained from institutional and citizen-science sources.
+
+The resulting modelling dataset is published as part of the HiQBioDiv species data repository (\citeproc{ref-StarkaEtAl2026PresenceArticle}{Starka, Rūsiņa, et al. 2026}; \citeproc{ref-StarkaEtAl2026SpeciesDataset}{Starka, Auniņa, et al. 2026}). The repository contains expert filtered occurrence records together with information on data source, reliability, positioning reliability, LULC change annotations, and species-specific environmental variable selection. For most taxonomic groups, the occurrence data cover 2016-2024; the published repository also includes a small number of taxa for which a wider temporal window was required because of limited data availability.
+
+Before modelling, species records were further filtered according to the standardised SDM workflow(\citeproc{ref-StarkaEtAl2026PresenceArticle}{Starka, Rūsiņa, et al. 2026}). This included spatial reliability screening, restriction to the terrestrial territory of Latvia, spatial thinning to a maximum of one occurrence per analysis cell, and, where applicable, filtering according to accumulated LULC change since the year of observation.
+
+\section{Ecogeographical variables}\label{egvs}
+
+Environmental predictors were drawn from a harmonised library of \textbf{538 ecogeographical variables (EGVs)} developed for the HiQBioDiv project (\citeproc{ref-AvotinsEtAl2025EGV}{Avotins et al. 2025}). The dataset comprises raster layers at 100 m resolution covering the terrestrial territory of Latvia and includes variables describing climate, topography, soils, hydrology, LULC, Earth observation products, landscape composition, configuration and diversity, and related environmental characteristics.
+
+Many predictors were represented at more than one spatial scale. In addition to values calculated for the 1 ha analysis cell, landscape-level summaries were available for circular neighbourhoods around the analysis cell centre, including radii of 500 m, 1.25 km, 3 km, and 10 km (\citeproc{ref-AvotinsEtAl2025EGV}{Avotins et al. 2025}). This multi-scale structure allowed predictor selection to reflect both local environmental conditions and broader landscape context.
+
+A biologically informed, species-specific subset of EGVs was selected before statistical model fitting. The initial selection considered species ecology, habitat associations, geographic distribution, and characteristic spatial scale. These expert-based selections are published in the \texttt{EGVtable} component of the HiQBioDiv species data repository (\citeproc{ref-StarkaEtAl2026PresenceArticle}{Starka, Rūsiņa, et al. 2026}; \citeproc{ref-StarkaEtAl2026SpeciesDataset}{Starka, Auniņa, et al. 2026}).
+
+The preliminary predictor set was intentionally broad so that subsequent modelling steps could identify the most informative predictors while reducing redundancy and model complexity. For molluscs, the initial species-specific sets contained \textbf{129-167 variables}. Further screening for variance, collinearity, spatial structure, variable contribution, and permutation importance was carried out during the SDM workflow. This staged reduction was used because strongly correlated predictor sets can complicate ecological interpretation and may reduce robustness when predictor relationships change across space or time (\citeproc{ref-DormannEtAl2013Collinearity}{Dormann et al. 2013a}; \citeproc{ref-FengEtAl2019Collinearity}{Feng et al. 2019}).
+
+The exact predictors retained for each final model are reported in the corresponding species account and associated model-output files.
+
+\section{Habitat suitability modelling}\label{sdms}
+
+This chapter describes the standardised workflow used to prepare occurrence data, correct sampling bias, tune and evaluate SDMs, generate habitat suitability products, and assess model plausibility and applicability.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Occurrence data filtering.} Species occurrence records were screened before modelling. Only reliable records from 2016-2024 were retained, records had to fall within the terrestrial territory of Latvia, and no more than one occurrence was retained per 1 ha analysis grid cell. In some rare species with limited number of occurences also observations from 2025 were used.
+
+  Where LULC change filtering was enabled, cumulative LULC change between the year of observation and 2024 was evaluated both within the 1 ha analysis cell and, where applicable, within a home-range-radius neighbourhood.
+\item
+  \textbf{Sampling-effort bias correction.} Sampling-effort bias was addressed with a modified target group approach. target group background correction is commonly used to reduce the effect of geographically biased occurrence sampling in presence-background models (\citeproc{ref-Phillips2009Bias}{Phillips et al. 2009}; \citeproc{ref-Fourcade2014Bias}{Fourcade et al. 2014}). Our modification additionally weighted target group information accordingly:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \tightlist
+  \item
+    Seasonal overlap in recording activity between the focal species and each target group species was quantified using \texttt{phenology\_overlap\_weights()}.
+  \end{enumerate}
+
+  Target group of \emph{Ena montana} and \emph{Strigillaria cana} included all the mollusc records from dabasdati.lv
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \setcounter{enumii}{1}
+  \tightlist
+  \item
+    After applying target group-specific temporal weights, group-specific sampling-density surfaces (effort-bias layer) were generated using \texttt{kde\_surface()} with bandwidth respective to species home range. These functions are implemented in the R package \textbf{sdmhelpers} (\citeproc{ref-Avotins2026sdmhelpers}{Avotins 2026}).
+  \end{enumerate}
+
+  \emph{Vertigo angustior} and \emph{Vertigo geyeri} were modelled with spatial thinning to 1 observation per kilometer due to special techniques necessary to observe them.
+\item
+  \textbf{Background sampling.} Background locations were sampled from the effort-bias raster, which was treated as a spatial probability surface. To avoid near-zero sampling probabilities, raster values below 10\% (selected arbitrarily) of the layer-wide arithmetic mean were raised to that minimum. We then drew 40,000 weighted background locations with the R package \textbf{terra}. Environmental combinations occurring at presence locations but absent from the sampled background were subsequently added to the background data so that the calibration data represented the environmental conditions occupied by the species.
+\item
+  \textbf{Initial multicollinearity screening.} Predictor collinearity was screened stepwise using variance inflation factors (VIF). Predictors were retained when VIF did not exceed 10, using a random sample of 10,000 locations with the R package \textbf{usdm}. VIF-based screening is a pragmatic way to limit unstable inference caused by strongly correlated predictors, although ecological interpretation and model purpose remain important when choosing among correlated variables (\citeproc{ref-Dormann2013Collinearity}{Dormann et al. 2013b}).
+\item
+  \textbf{Spatial autocorrelation assessment.} The spatial structure of the predictor data was examined to determine an appropriate scale for spatially independent model evaluation. Using only predictors retained after VIF screening, the median spatial autocorrelation range was estimated from 30,000 randomly selected locations with \textbf{blockCV} (\citeproc{ref-Valavi2019blockCV}{Valavi et al. 2019}). \textbf{This step was performed only when a sufficient number of presence locations was available.} In general, we fitted and evaluated models with both \texttt{TrainVal} and \texttt{TrainValTest} if at least 30 presence locations were available, and only \texttt{TrainValTest} with more than 50 presence locations after filtering. In cases with less than 30 occurences we used only \texttt{TrainVal} approach.
+\item
+  \textbf{Spatial data partitioning.} Spatially independent occurrence and background subsets were generated from the spatial blocks defined in step 5. Presence and background locations were assigned jointly using \texttt{select\_joint\_folds()} from \textbf{sdmhelpers}, so that both data types followed the same spatial partitioning scheme. \textbf{This step was performed only when a sufficient number of presence locations was available.}
+\item
+  \textbf{Maxent tuning and spatial cross-validation.} Maxent models were tuned and evaluated with four spatial cross-validation blocks in which both occurrence and background locations were withheld during validation. Spatially structured cross-validation is preferable to random folds when data are spatially dependent because random splitting can substantially underestimate prediction error (\citeproc{ref-Roberts2017CrossValidation}{Roberts et al. 2017}; \citeproc{ref-Hijmans2012CrossValidation}{Hijmans 2012}). Withholding background as well as occurrences provides a more stringent assessment of spatial transferability.
+
+  To limit unnecessary model complexity, feature classes were restricted to linear (\texttt{L}), quadratic (\texttt{Q}), and their combination (\texttt{LQ}), while regularisation multipliers of 0.2, 0.25, 1/3, 0.5, 1, 2, 3, 4, 5, and 10 were evaluated. Controlling Maxent complexity is important for avoiding overfitting and improving transferability (\citeproc{ref-Warren2011MaxentComplexity}{Warren and Seifert 2011}; \citeproc{ref-Radosavljevic2014Maxent}{Radosavljevic and Anderson 2014}). Hyperparameter tuning was implemented with \textbf{ENMeval} without raster prediction during tuning to reduce computational demand (\citeproc{ref-Kass2021ENMeval}{Kass et al. 2021}).
+
+  The preferred hyperparameter combination was selected hierarchically according to the following criteria:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    highest mean validation CBI;
+  \item
+    highest validation TSS;
+  \item
+    highest validation AUC;
+  \item
+    smallest absolute difference between training and validation CBI;
+  \item
+    smallest absolute difference between training and validation TSS;
+  \item
+    smallest absolute difference between training and validation AUC;
+  \item
+    simplest feature-class combination, with \texttt{L} considered simpler than \texttt{Q} and \texttt{Q} simpler than \texttt{LQ}.
+  \end{enumerate}
+\item
+  \textbf{Correlation-based predictor reduction.} Using the best cross-validated hyperparameter combination, predictor redundancy was reassessed by retaining variables with absolute Spearman correlation \(|r| \leq 0.8\). For correlated predictor pairs, the predictor contributing less to model TSS was removed. Predictor contribution was assessed with nine permutations in \textbf{SDMtune} (\citeproc{ref-Vignali2020SDMtune}{Vignali et al. 2020}). This reduction was performed twice:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    with all background locations from step 3;
+  \item
+    with 10,000 randomly selected background locations, to reduce the risk that variable removal decisions were driven by the very large background sample.
+  \end{enumerate}
+\item
+  \textbf{Permutation-based model simplification.} A further simplification step used permutation importance from nine permutations. Predictors with permutation importance below 1\% were considered for removal when their exclusion did not reduce TSS. The procedure was implemented in \textbf{SDMtune} (\citeproc{ref-Vignali2020SDMtune}{Vignali et al. 2020}).
+\item
+  \textbf{Predictor importance and marginal responses.} The resulting semi-final cross-validated model was used to characterize predictor effects and importance.
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    Variable importance was quantified with 99 permutations.
+  \item
+    Marginal response functions were generated by varying one predictor at a time while holding the remaining predictors at their arithmetic means. Because marginal response curves can be misleading when predictors are correlated or when extrapolation occurs, they were interpreted jointly with variable importance and expert ecological knowledge (\citeproc{ref-Elith2011MaxEnt}{Elith et al. 2011}; \citeproc{ref-Merow2013MaxEntGuide}{Merow et al. 2013}).
+  \end{enumerate}
+\item
+  \textbf{Final model products and independent testing TSS.} The final model refitted to the combined training data was used for spatial prediction and threshold-based products.
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    A cloglog-transformed habitat suitability map was generated with \textbf{SDMtune} and \textbf{terra}.
+  \item
+    Where an independent test set was available, predictions for withheld occurrences and background locations were used to calculate test AUC.
+  \item
+    Common habitat suitability thresholds were calculated from the training data. For independent-test TSS, the threshold that maximised TSS in the training data was fixed and then applied unchanged to the independent test predictions; test sensitivity and specificity were calculated at this training-derived threshold, and TSS was calculated as sensitivity + specificity - 1.
+  \item
+    A stretched habitat suitability map was produced for interspecific comparisons, rescaling the minimum to 0 and maximum to 1 while setting 0.5 to the maximum-training-sensitivity-plus-specificity threshold. This transformation was used only for comparative visualisation and site-suitability analyses.
+  \end{enumerate}
+\item
+  \textbf{Cross-validation null models.} Cross-validation performance was compared with 100 null models to test whether the empirical model performed better than expected under a randomised occurrence process. Null model evaluation provides an explicit benchmark for judging whether apparently favourable discrimination scores exceed chance expectations (\citeproc{ref-Raes2007Null}{Raes and Steege 2007}; \citeproc{ref-Hijmans2012CrossValidation}{Hijmans 2012}). Empirical values were compared with their null distributions both visually and statistically. The following metrics were evaluated with \textbf{ENMeval}:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    AUC;
+  \item
+    CBI;
+  \item
+    OR10;
+  \item
+    ORMTP.
+  \end{enumerate}
+\item
+  \textbf{Independent testing.} For models with a spatially independent test subset, predictive performance was additionally evaluated on data that were never used during tuning or cross-validation. AUC, CBI, OR10, and ORMTP were compared with 100 independent-test null models using the same procedure as in step 12. Independent-test TSS was also reported using the training-derived maximum-TSS threshold described in step 11.c.
+\item
+  \textbf{Expert assessment.} Statistical evaluation was complemented by a structured expert assessment of ecological plausibility and practical usefulness. This step was intended to identify ecologically implausible models that could nevertheless obtain acceptable statistical scores, a recognised limitation of purely predictive model selection in species-distribution modelling (\citeproc{ref-Warren2011MaxentComplexity}{Warren and Seifert 2011}; \citeproc{ref-Merow2013MaxEntGuide}{Merow et al. 2013}).
+
+  Experts considered three complementary products:
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    the stretched habitat suitability map (step 11.d), assessing whether known suitable sites were generally classified as suitable and whether clearly unsuitable habitats were avoided;
+  \item
+    marginal response functions (step 10.b), assessing whether the direction and form of predictor-response relationships were ecologically interpretable and did not clearly contradict established species ecology;
+  \item
+    variable importance (step 10.a) and marginal response curves were evaluated jointly to assess both the influence of individual predictors on model predictions and the ecological plausibility of their relationships with habitat suitability.
+  \end{enumerate}
+
+  Expert assessment scores (these scales are project-specific operational criteria designed to standardise expert judgement across species and should not be interpreted as externally validated psychometric scales):
+
+  \begin{itemize}
+  \item
+    Marginal responses and variable importance score (ecological interpretability):
+
+    \begin{itemize}
+    \item
+      \texttt{1}: \textbf{Poor ecological interpretability.} The model is largely correlative; response curves show no clear ecological relationships or show relationships that are difficult to use in conservation planning.
+    \item
+      \texttt{2}: \textbf{Limited ecological interpretability.} Some response curves are ecologically plausible, but the overall pattern is weak, inconsistent, or of limited practical value.
+    \item
+      \texttt{3}: \textbf{Moderate ecological interpretability.} Easily and poorly interpretable relationships occur in roughly similar proportions; some curves remain correlative or difficult to use in conservation planning.
+    \item
+      \texttt{4}: \textbf{Good ecological interpretability.} Most response curves are ecologically plausible and useful, although some relationships remain uncertain or difficult to interpret.
+    \item
+      \texttt{5}: \textbf{Excellent ecological interpretability.} Response curves are ecologically well supported, with clear dominance of interpretable predictors linked to the species' ecology.
+    \end{itemize}
+  \item
+    Map score (agreement with known distribution and habitat):
+
+    \begin{itemize}
+    \item
+      \texttt{1}: \textbf{Poor map agreement.} Known or well-tested sites are frequently misclassified, and many clearly unsuitable areas are predicted as suitable.
+    \item
+      \texttt{2}: \textbf{Limited map agreement.} The broad spatial pattern is partly plausible, but several known sites or clearly unsuitable areas are misclassified.
+    \item
+      \texttt{3}: \textbf{Moderate map agreement.} The map generally reflects the known distribution; classification is mostly correct, but some species-specific artefacts or implausible predictions remain.
+    \item
+      \texttt{4}: \textbf{Good map agreement.} The map agrees well with known and tested sites, with only occasional local misclassification or artefacts.
+    \item
+      \texttt{5}: \textbf{Excellent map agreement.} Known and well-tested sites are classified well, and no clearly implausible or obviously unsuitable predicted areas are evident.
+    \end{itemize}
+  \item
+    Applicability score (practical usefulness):
+
+    \begin{itemize}
+    \item
+      \texttt{0}: \textbf{Not applicable.} The model is considered unreliable and should not be used for conservation applications.
+    \item
+      \texttt{1}: \textbf{Very limited applicability.} The habitat suitability map may be used mainly to guide field surveys intended to collect additional occurrence or abundance data for subsequent model improvement.
+    \item
+      \texttt{2}: \textbf{Limited applicability.} The map may be used with substantially reduced weight in multi-species conservation prioritisation.
+    \item
+      \texttt{3}: \textbf{Moderate applicability.} The habitat suitability map is generally useful, but clear artefacts or questionable areas remain and should be considered when interpreting prioritisation results.
+    \item
+      \texttt{4}: \textbf{High applicability.} The habitat suitability map is suitable for species conservation planning, but ecological interpretation from marginal responses is limited.
+    \item
+      \texttt{5}: \textbf{Very high applicability.} Both the habitat suitability map and the response functions are highly informative and may be used for species-conservation planning and scenario modelling.
+    \end{itemize}
+  \end{itemize}
+\item
+  \textbf{Final model acceptance.} A model was accepted as final only when it met both the statistical-performance requirements and the expert criteria for ecological plausibility and applicability. When either component was unsatisfactory, problematic predictors were excluded from the initial predictor set and the full modelling workflow was repeated. Iteration continued until the model achieved an acceptable balance between predictive performance, transferability, parsimony, and ecological interpretability.
+\end{enumerate}
+
+\section{Associations}\label{associations}
+
+To describe how predicted habitat suitability was distributed among broad LULC, habitat, and conservation categories, we calculated a \textbf{continuous relative suitability index} for each category. For category \(j\), the index was calculated as
+
+\[
+I_j =
+\frac{S_j / S_{\mathrm{tot}}}
+     {A_j / A_{\mathrm{tot}}},
+\]
+
+where \(S_j\) is the sum of predicted continuous habitat suitability within category \(j\), \(S_{\mathrm{tot}}\) is the corresponding sum over the complete comparison domain, \(A_j\) is the area of category \(j\), and \(A_{\mathrm{tot}}\) is the total area of the comparison domain. The formulation is analogous to a use-to-availability selection ratio (\citeproc{ref-ManlyEtAl2002ResourceSelection}{Manly et al. 2002}), except that predicted habitat suitability, rather than observed animal use, forms the numerator. Consequently, the index was interpreted as a descriptive measure of the \textbf{relative concentration of predicted suitability}, not as direct evidence of behavioural habitat selection. A value of 1 indicates that the proportion of total predicted suitability occurring in a category is proportional to its area; values \(>1\) indicate disproportionately high predicted suitability, whereas values \(<1\) indicate disproportionately low predicted suitability.
+
+Associations were summarized for five complementary classifications:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Broad LULC classes:} roads; water; farmland; allotment gardens and farms; built-up areas; trees, shrubs and clear-cuts; wetlands; and bare soil.
+\item
+  \textbf{Natura 2000 status:} areas within and outside the Natura 2000 network.
+\item
+  \textbf{EU protected habitat groups:} dune, freshwater, heath, grassland, mire, rocky, and tree-covered habitat groups. Habitats were grouped as:
+\end{enumerate}
+
+\begin{itemize}
+\item
+  dune: ``1210'', ``1220'', ``1310'', ``1640'', ``2110'', ``2120'', ``2130*'', ``2140*'', ``2170'', ``2330''
+\item
+  freshwater: ``1150*'', ``3130'', ``3140'', ``3150'', ``3160'', ``3190*'', ``3260'', ``3270''
+\item
+  heath: ``2320'', ``4010'', ``4030''
+\item
+  grassland: ``1630*'', ``5130'', ``6110*'', ``6120*'', ``6210'', ``6230*'', ``6270*'', ``6410'', ``6430'', ``6450'', ``6510'', ``6530*''
+\item
+  mire: ``2190'', ``7110*'', ``7120'', ``7140'', ``7150'', ``7160'', ``7210*'', ``7220*'', ``7230''
+\item
+  rocky:``1230'', ``8210'', ``8220'', ``8310''
+\item
+  tree-covered: ``2180'', ``6530*'', ``9010*'', ``9020*'', ``9050'', ``9060'', ``9070'', ``9080*'', ``9160'', ``9180*'', ``91D0*'', ``91E0*'', ``91F0'', ``91T0''.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\item
+  \textbf{Nature-conservation regime:} the functional zone categories used in the national protected area and micro-reserve system and unprotected areas.
+\item
+  \textbf{Individual EU protected habitat types:} habitat categories identified by their EU habitat codes.
+\end{enumerate}
+
+For each category, the total index was calculated from the summed suitability and total mapped area. For classifications composed of multiple individual polygons, polygon-level indices were additionally calculated to show within-category variation. The figures therefore combine category-level estimates (points) with the distributions of polygon-level values (boxplots, where applicable). Labels above and below the panels report, respectively, the percentage of total predicted suitability and the percentage of mapped area represented by each category. These labels are not used for EU protected habitat type associations due to large variation of individual polygons within habitat type, demonstrating the importance of individual sites quality over general tendency.
+
+For protected versus unprotected areas and between functional zones, a maximum of randomly selected 999 polygons per type was sampled when more polygons were available; reference locations outside protected areas were sampled from the 1 km terrestrial grid using a fixed random seed (1). In case of EU protected habitats, all the polygons were used as samples. These samples were used to visualize variation among individual spatial units, whereas the category-level points were calculated from the complete mapped category layers.
+
+As an additional summary of the association with conservation regime, the polygon-level relative suitability index was related to the coded conservation regime using a Gamma generalised linear model with a log link. The exponentiated slope therefore represents the multiplicative change in the expected relative suitability index associated with a one-level increase in the coded conservation regime. Because the functional zone classes differ in both legal designation and ecological context, this coefficient was treated as a descriptive gradient rather than as a causal effect of protection.
+
+\section{Site prioritisation}\label{prioritisation}
+
+Single-species spatial prioritisation was performed with \textbf{Zonation 5} (\citeproc{ref-MoilanenEtAl2022Zonation5}{Moilanen et al. 2022}; \citeproc{ref-LehtomakiMoilanen2013Workflow}{Lehtomäki and Moilanen 2013}). Zonation produces a hierarchical rank map in which all analysis cells are ordered according to their contribution to the specified conservation objective, with values approaching 1 representing the highest-ranked sites. The prioritisation was run with the \texttt{CAZMAX} marginal-loss rule and with connectivity enabled.
+
+For each species account, the final continuous habitat suitability raster was used as the biodiversity feature. The same raster was supplied in three equally weighted feature representations: one without a single-feature connectivity transformation (\texttt{sf\_conn\ =\ -1}) and two connectivity-linked representations (\texttt{sf\_conn\ =\ 1} and \texttt{sf\_conn\ =\ 2}). The connectivity links used Gaussian kernels parameterized as
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{gaussian(HomeRange / 100, 3)}
+\end{Highlighting}
+\end{Shaded}
+
+where \texttt{HomeRange} is the species-specific home-range scale and division by 100 converts this distance to units of the 100-m analysis grid. Thus, prioritisation incorporated both local predicted suitability and the spatial configuration of suitable cells at an ecologically informative scale.
+
+The principal Zonation output was the continuous priority-rank map. Zonation performance curves were used to quantify the proportion of the input feature retained as increasingly larger fractions of the landscape were included. In the single-species analysis, the \texttt{weighted\_mean\_positive} curve was interpreted as an \textbf{apparent-population proxy}, because the input feature was the continuous habitat suitability surface rather than observed abundance.
+
+For descriptive conservation planning, an extinction-risk proxy was calculated from the remaining apparent-population proportion \(P\) using
+
+\[
+R = 1 - P^{0.25},
+\]
+
+where 0.25 is the species-area exponent used in the prioritisation post-processing. This quantity should be interpreted as a prioritisation-derived proxy for relative loss risk rather than as a direct estimate of demographic or IUCN extinction probability.
+
+Two candidate thresholds were derived from the performance curves. The \textbf{primary priority threshold} was defined as the landscape rank at which the apparent-population curve and the extinction-risk proxy were closest to one another. This point represents the balance at which the retained apparent-population proportion and the corresponding loss-risk proxy are approximately equal.
+
+A second, broader threshold was linked to the thresholded habitat suitability map. First, we calculated the proportion of total continuous suitability contained within cells classified as suitable using the selected habitat suitability threshold. The Zonation rank at which the remaining apparent-population proxy most closely matched this proportion was then identified as the candidate \textbf{secondary priority threshold}. The secondary threshold was interpreted and reported only when it defined a larger area than the primary priority threshold; otherwise it was not treated as a meaningful additional conservation tier.
+
+For each threshold, we summarized both the proportion of Latvia included in the priority area and the proportion of summed habitat suitability (the apparent-population proxy) retained within it. The species-account prioritisation figure contains three components: (A) the continuous Zonation priority-rank map; (B) the apparent-population and extinction-risk curves, with the selected priority zones indicated; and (C) the resulting stratified priority map. Cells above the primary threshold were classified as \textbf{Priority}, cells between valid primary and secondary thresholds as \textbf{High importance}, and lower-ranked cells as \textbf{Low importance}.
+
+These single-species analyses were intended to describe the spatial structure and conservation concentration of each species model separately. They therefore complement, rather than replace, subsequent multi-species conservation-prioritisation analyses in which trade-offs and complementarity among species are evaluated jointly.
+
+\chapter{Species accounts}\label{species-accounts}
+
+Species accounts are presented in a harmonised format to facilitate comparison
+among species and model variants. Most of the content is generated automatically
+from the modelling outputs and summary tables, while selected sections contain
+expert-written interpretation and contextual information. Each species account
+therefore combines model configuration, statistical evaluation, expert assessment,
+habitat suitability outputs, ecological associations, and conservation-prioritisation
+results within a common structure.
+
+Each account begins with a \textbf{Summary} section that provides a concise overview
+of the model and its evaluation. This section includes:
+
+\begin{itemize}
+\item
+  \textbf{Model description}, summarising the data partitioning, treatment of
+  sampling bias, LULC change filtering, and sample sizes used for
+  model fitting and evaluation.
+\item
+  \textbf{Expert assessment scores}, describing the ecological interpretability of
+  marginal responses, agreement of the predicted suitability map with expert
+  knowledge, and the overall applicability of the model for conservation purposes.
+\item
+  \textbf{Statistical evaluation}, reporting model-discrimination and calibration
+  metrics from spatial cross-validation and, where available, an independent test dataset.
+\item
+  \textbf{Conservation prioritisation summary}, describing the extent of the
+  highest-priority areas and the proportion of predicted habitat suitability
+  retained within them.
+\item
+  \textbf{Version evolution}, documenting relevant changes between model versions
+  and, where needed, providing species-specific interpretation of modelling decisions.
+\end{itemize}
+
+The \textbf{Summary} is followed by a set of standardised model outputs:
+
+\begin{itemize}
+\item
+  \textbf{Habitat suitability}, showing the final continuous habitat suitability
+  prediction across Latvia.
+\item
+  \textbf{Model thresholds} calculated using different threshold-selection criteria,
+  with associated predicted area fractions and training and (when available) test omission rates.
+\item
+  \textbf{Variable importance}, summarising the relative contribution of predictors
+  retained in the final model.
+\item
+  \textbf{Marginal responses}, illustrating the modelled relationship between habitat
+  suitability and individual environmental predictors.
+\item
+  \textbf{Habitat and conservation associations}, comparing the distribution of
+  predicted suitability among broad LULC classes, Natura 2000 areas, protected
+  habitat groups, individual EU protected habitat types, and conservation regimes.
+\item
+  \textbf{Conservation prioritisation}, presenting the continuous site-priority
+  ranking, the relationship between retained apparent population and the
+  extinction-risk proxy, and the resulting stratified priority classes.
+\end{itemize}
+
+Because the same structure is used throughout, differences among species accounts
+primarily reflect differences in the underlying data, selected predictors, model
+performance, expert assessment, and conservation-prioritisation outcomes rather
+than differences in reporting format.
+
+All the results (figures, tables and georeferenced files) are available at
+\href{https://zenodo.org/records/25008799}{taxonomic group-specific Zenodo repository}.
+
+\chapter*{\texorpdfstring{\emph{Ena montana} (ENAMON)}{Ena montana (ENAMON)}}\label{enamon}
+\addcontentsline{toc}{chapter}{\emph{Ena montana} (ENAMON)}
+
+\subsection*{Model description}\label{model-description}
+\addcontentsline{toc}{subsection}{Model description}
+
+Occurrence and background data were used for model training with four block spatial cross-validation; no independent test split was used. Sampling-bias/background treatment: \textbf{Phenology Weighted Target Group}. Observations were retained only where accumulated LULC change within the 1 ha analysis cell from the year of observation to 2024 did not exceed 50\%; accumulated LULC change within the home-range radius around the analysis cell was not used for observation filtering.
+
+The final data set contained \textbf{46} presence records: \textbf{46} for training with four spatial block cross-validation. Training background contained \textbf{40000} locations.
+
+\subsection*{Expert assessment scores}\label{expert-assessment-scores}
+\addcontentsline{toc}{subsection}{Expert assessment scores}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Marginal responses and variable importance score:} 5 (excellent ecological interpretability)
+\item
+  \textbf{Map score:} 4 (good agreement with known distribution)
+\item
+  \textbf{Applicability score:} 3 (moderate applicability)
+\end{itemize}
+
+The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no apparent ecological inconsistencies. The habitat suitability map is the most satisfactory among the evaluated model versions, with plausible areas of low suitability and reduced, although still apparent, overprediction associated with water bodies. However, high suitability is predicted in some areas where the species is known to be absent, notably the Gauja valley between Sigulda and Līgatne. Such discrepancies may reflect unaccounted-for microclimatic conditions associated with ravines, slopes and river valleys. Overall, the model is ecologically credible, but remaining spatial inconsistencies warrant caution when interpreting single-species conservation prioritisation results.
+
+\subsection*{Statistical evaluation}\label{statistical-evaluation}
+\addcontentsline{toc}{subsection}{Statistical evaluation}
+
+The final model had a training TSS of \textbf{0.867}, with a training-derived cloglog threshold of \textbf{0.417}. Combined training AUC was \textbf{0.971}.
+
+\subsubsection*{Spatial cross-validation}\label{spatial-cross-validation}
+\addcontentsline{toc}{subsubsection}{Spatial cross-validation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{AUC:} 0.8749 ± 0.1197; null models: 0.482 ± 0.0783; z = 5.0205, p \textless{} 0.001
+\item
+  \textbf{CBI:} 0.7717 ± 0.1026; null models: -0.202 ± 0.2169; z = 4.4893, p \textless{} 0.001
+\item
+  \textbf{OR10:} 0.3561 ± 0.3931; null models: 0.2079 ± 0.1664; z = 0.8905, p = 0.813
+\item
+  \textbf{ORMTP:} 0.1591 ± 0.2148; null models: 0.1148 ± 0.1564; z = 0.2835, p = 0.612
+\end{itemize}
+
+\subsection*{Conservation prioritisation summary}\label{conservation-prioritisation-summary}
+\addcontentsline{toc}{subsection}{Conservation prioritisation summary}
+
+The primary priority area covers \textbf{4.9\%} of Latvia and contains \textbf{27.6\%} of the summed habitat suitability (apparent population proxy).
+
+The broader high importance area covers \textbf{6.6\%} of Latvia and contains \textbf{33.5\%} of the summed habitat suitability.
+
+For comparison, the area classified as suitable using the maximum training sensitivity plus specificity habitat suitability threshold contains \textbf{33.5\%} of the apparent population.
+
+\subsection*{Model development history}\label{model-development-history}
+\addcontentsline{toc}{subsection}{Model development history}
+
+The following diagram describes version evolution during modelling.
+Colour codes:
+
+\begin{itemize}
+\item
+  \textbf{white}: branch in version evolution from the initial EGV selection up
+  until the best version;
+\item
+  \textbf{green}: the final version;
+\item
+  \textbf{grey}: other versions.
+\end{itemize}
+
+All the modifications leading to the final model version are described below the
+diagram.
+
+\includegraphics[width=1\linewidth]{figures/version_evolution/ENAMON_version_evolution}
+
+\textbf{cv\_v0c1\_CE -\textgreater{} cv\_v1c1}
+
+\begin{itemize}
+\item
+  EGVs excluded:
+
+  \begin{itemize}
+  \item
+    egv\_423: (General\_ForestsWithoutInventory\_cell.tif) Fractional cover of Forests Without Inventory within the analysis cell (1 ha)
+  \item
+    egv\_424: (General\_ForestsWithoutInventory\_r500.tif) Fractional cover of Forests Without Inventory within the 0.5 km landscape
+  \item
+    egv\_425: (General\_ForestsWithoutInventory\_r1250.tif) Fractional cover of Forests Without Inventory within the 1.25 km landscape
+  \item
+    egv\_454: (General\_TreesOutsideForests\_cell.tif) Fractional cover of Tree covered areas Outside Forests within the analysis cell (1 ha)
+  \item
+    egv\_455: (General\_TreesOutsideForests\_r500.tif) Fractional cover of Tree covered areas Outside Forests within the 0.5 km landscape
+  \item
+    egv\_456: (General\_TreesOutsideForests\_r1250.tif) Fractional cover of Tree covered areas Outside Forests within the 1.25 km landscape
+  \end{itemize}
+\item
+  EGVs included:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    egv\_097: (Distance\_WaterInside\_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+  \end{itemize}
+\end{itemize}
+
+\textbf{cv\_v1c1 -\textgreater{} cv\_v2c1}
+
+\begin{itemize}
+\item
+  EGVs excluded:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    egv\_096: (Distance\_Water\_cell.tif) Distance to Waterbodies, average within the analysis cell (1 ha)
+  \end{itemize}
+\end{itemize}
+
+\textbf{cv\_v2c1 -\textgreater{} cv\_v3c1}
+
+\begin{itemize}
+\item
+  EGVs excluded:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    egv\_097: (Distance\_WaterInside\_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+  \end{itemize}
+\end{itemize}
+
+\section*{Habitat suitability}\label{habitat-suitability}
+\addcontentsline{toc}{section}{Habitat suitability}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/ENAMONcv_v3c1/PicHSmap_ENAMON.png}
+\end{center}
+
+Predicted continuous habitat suitability across Latvia. The warmer the colour, the higher is the predicted habitat suitability. Value in the middle of the legend corresponds to the maximum training sensitivity plus specificity threshold. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Model thresholds}\label{model-thresholds}
+\addcontentsline{toc}{section}{Model thresholds}
+
+Alternative threshold selection criteria for converting continuous habitat suitability predictions into binary representations of suitable and unsuitable habitat.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+
+\begin{tabular}{lrrr}
+\toprule
+Threshold & Cloglog value & Fractional predicted area & Training omission rate\\
+\midrule
+Minimum training presence & 0.2390290 & 0.2197896 & 0.0000000\\
+Equal training sensitivity and specificity & 0.4686782 & 0.0904251 & 0.0869565\\
+Maximum training sensitivity plus specificity & 0.4174766 & 0.1112944 & 0.0217391\\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\textbf{Minimum training presence (MTP)} retains all training occurrences. \textbf{Equal sensitivity and specificity (ESS)} minimises the difference between sensitivity and specificity. \textbf{Maximum sensitivity plus specificity (MSS)} maximises the sum of sensitivity and specificity. \textbf{Cloglog value} indicates the continuous habitat suitability threshold. \textbf{Fractional predicted area} represents the proportion of training background locations classified as suitable. \textbf{Training omission rate} represents the proportion of training occurrences classified as unsuitable.
+
+\section*{Variable importance}\label{variable-importance}
+\addcontentsline{toc}{section}{Variable importance}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/ENAMONcv_v3c1/PicVarImpVIFs_ENAMON.png}
+\end{center}
+
+Importance (mean and standard deviation from 99 permutations, on the x-axis) of the ecogeographical variables (first y-axis, left side), and their variance inflation factor values (second y-axis, right side). For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Marginal responses}\label{marginal-responses}
+\addcontentsline{toc}{section}{Marginal responses}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/ENAMONcv_v3c1/PicMargResp_ENAMON.png}
+\end{center}
+
+Marginalised for arithmetic mean response curves illustrating the effect of each ecogeographical variable on the habitat suitability when all the other variables have their arithmetic mean values. The y-axis shows the predicted habitat suitability (cloglog-transformed), while the x-axis shows the standardised (centred and scaled) value of the ecogeographical variable. Dots at a value of 1 on the y-axis illustrate presence locations in the environment (on the x-axis), while dots at a value of 0 illustrate background locations used in modelling. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Habitat and conservation associations}\label{habitat-and-conservation-associations}
+\addcontentsline{toc}{section}{Habitat and conservation associations}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/ENAMONcv_v3c1/PicAssoc_ENAMON.png}
+\end{center}
+
+Associations between predicted suitability and: (A) land use/land cover classes, (B) Natura 2000 status, (C) stratified EU protected habitat classes, (D) conservation regime, and (E) EU protected habitats. The y-axis (in panels A, B, C, and D, but x-axis in panel E) show continuous relative suitability index (derivative of Manly's index of preference). Colours in (C) and (E) correspond to stratified EU protected habitat classes. For classifications composed of multiple individual polygons, polygon-level indices were additionally calculated to show within-category variation. The figures therefore combine category-level estimates (black points) with the distributions of polygon-level values (boxplots, where applicable, grey dots are outliers). Labels above and below the panels (where applicable) report, respectively, the percentage of total predicted suitability and the percentage of mapped area represented by each category. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Conservation prioritisation}\label{conservation-prioritisation}
+\addcontentsline{toc}{section}{Conservation prioritisation}
+
+\begin{center}
+\includegraphics[width=0.85\linewidth,height=0.70\textheight,keepaspectratio]{results/ENAMONcv_v3c1/PicPrior_ENAMON.png}
+\end{center}
+
+Single-species conservation prioritisation focusing on maximisation of core area protection (CAZMAX) while accounting for site connectivity: (A) relative site rank; (B) relationship between apparent-population and extinction-risk curves with a simplified classification, spatially demonstrated in the bottom row; (C) spatial distribution of the proposed classification of site-prioritisation results. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\chapter*{\texorpdfstring{\emph{Strigillaria cana} (STRCAN)}{Strigillaria cana (STRCAN)}}\label{strcan}
+\addcontentsline{toc}{chapter}{\emph{Strigillaria cana} (STRCAN)}
+
+\subsection*{Model description}\label{model-description-1}
+\addcontentsline{toc}{subsection}{Model description}
+
+Occurrence and background data were divided into model-training with four block spatial cross-validation data and an independent test set. Sampling-bias/background treatment: \textbf{Phenology Weighted Target Group}. Observations were retained only where accumulated LULC change within the 1 ha analysis cell from the year of observation to 2024 did not exceed 50\%; accumulated LULC change within the home-range radius around the analysis cell was not used for observation filtering.
+
+The final data set contained \textbf{68} presence records: \textbf{51} for training with four spatial block cross-validation and \textbf{17} for independent testing. Training background contained \textbf{30001} locations, with \textbf{9999} additional independent-test background locations.
+
+\subsection*{Expert assessment scores}\label{expert-assessment-scores-1}
+\addcontentsline{toc}{subsection}{Expert assessment scores}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Marginal responses and variable importance score:} 5 (excellent ecological interpretability)
+\item
+  \textbf{Map score:} 5 (excellent agreement with known distribution)
+\item
+  \textbf{Applicability score:} 5 (very high applicability)
+\end{itemize}
+
+The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Known and field-verified locations are well classified, and no clearly implausible areas of high or low suitability have been identified. Although a few areas of potentially underestimated suitability remain unverified in the field, the spatial predictions are consistent with current knowledge of the species' distribution. Both the response functions and habitat suitability map are considered of high quality and suitable for species conservation, management planning and scenario modelling.
+
+\subsection*{Statistical evaluation}\label{statistical-evaluation-1}
+\addcontentsline{toc}{subsection}{Statistical evaluation}
+
+The final model had a training TSS of \textbf{0.814}, with a training-derived cloglog threshold of \textbf{0.296}. Combined training AUC was \textbf{0.953} and combined test AUC was \textbf{0.885}.
+
+\subsubsection*{Spatial cross-validation}\label{spatial-cross-validation-1}
+\addcontentsline{toc}{subsubsection}{Spatial cross-validation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{AUC:} 0.9078 ± 0.0173; null models: 0.3696 ± 0.0727; z = 7.4057, p \textless{} 0.001
+\item
+  \textbf{CBI:} 0.7708 ± 0.1335; null models: -0.3787 ± 0.2511; z = 4.578, p \textless{} 0.001
+\item
+  \textbf{OR10:} 0.3349 ± 0.2243; null models: 0.4554 ± 0.0981; z = -1.2282, p = 0.11
+\item
+  \textbf{ORMTP:} 0.1394 ± 0.1034; null models: 0.279 ± 0.1169; z = -1.1941, p = 0.116
+\end{itemize}
+
+\subsubsection*{Independent testing}\label{independent-testing}
+\addcontentsline{toc}{subsubsection}{Independent testing}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{TSS:} 0.71; \textbf{sensitivity:} 0.824; \textbf{specificity:} 0.887
+\item
+  \textbf{AUC:} 0.889; null models: 0.4106 ± 0.1971; z = 2.4285, p = 0.008
+\item
+  \textbf{CBI:} 0.804; null models: -0.3265 ± 0.5052; z = 2.2377, p = 0.013
+\item
+  \textbf{OR10:} 0.176; null models: 0.4306 ± 0.2559; z = -0.993, p = 0.16
+\item
+  \textbf{ORMTP:} 0.176; null models: 0.2294 ± 0.2337; z = -0.2265, p = 0.41
+\end{itemize}
+
+\subsection*{Conservation prioritisation summary}\label{conservation-prioritisation-summary-1}
+\addcontentsline{toc}{subsection}{Conservation prioritisation summary}
+
+The primary priority area covers \textbf{5.7\%} of Latvia and contains \textbf{27.6\%} of the summed habitat suitability (apparent population proxy).
+
+The broader high importance area covers \textbf{6.3\%} of Latvia and contains \textbf{28.8\%} of the summed habitat suitability.
+
+For comparison, the area classified as suitable using the maximum training sensitivity plus specificity habitat suitability threshold contains \textbf{28.8\%} of the apparent population.
+
+\subsection*{Model development history}\label{model-development-history-1}
+\addcontentsline{toc}{subsection}{Model development history}
+
+The following diagram describes version evolution during modelling.
+Colour codes:
+
+\begin{itemize}
+\item
+  \textbf{white}: branch in version evolution from the initial EGV selection up
+  until the best version;
+\item
+  \textbf{green}: the final version;
+\item
+  \textbf{grey}: other versions.
+\end{itemize}
+
+All the modifications leading to the final model version are described below the
+diagram.
+
+\includegraphics[width=1\linewidth]{figures/version_evolution/STRCAN_version_evolution}
+
+There were no modifications made for the initial selection of EGVs.
+
+\section*{Habitat suitability}\label{habitat-suitability-1}
+\addcontentsline{toc}{section}{Habitat suitability}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/STRCANv0c1_CE/PicHSmap_STRCAN.png}
+\end{center}
+
+Predicted continuous habitat suitability across Latvia. The warmer the colour, the higher is the predicted habitat suitability. Value in the middle of the legend corresponds to the maximum training sensitivity plus specificity threshold. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Model thresholds}\label{model-thresholds-1}
+\addcontentsline{toc}{section}{Model thresholds}
+
+Alternative threshold selection criteria for converting continuous habitat suitability predictions into binary representations of suitable and unsuitable habitat.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+
+\begin{tabular}{lrrrrl}
+\toprule
+Threshold & Cloglog value & Fractional predicted area & Training omission rate & Test omission rate & P-values\\
+\midrule
+Minimum training presence & 0.1597411 & 0.2332900 & 0.0000000 & 0.0002992 & <0.0001\\
+Equal training sensitivity and specificity & 0.3052956 & 0.1028408 & 0.0980392 & 0.0002992 & <0.0001\\
+Maximum training sensitivity plus specificity & 0.2962264 & 0.1071036 & 0.0784314 & 0.0002992 & <0.0001\\
+Equal test sensitivity and specificity & 0.1899076 & 0.1887634 & 0.0392157 & 0.0002992 & <0.0001\\
+Maximum test sensitivity plus specificity & 0.3677248 & 0.0797615 & 0.2156863 & 0.0002992 & <0.0001\\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\textbf{Minimum training presence (MTP)} retains all training occurrences. \textbf{Equal sensitivity and specificity (ESS)} minimises the difference between sensitivity and specificity. \textbf{Maximum sensitivity plus specificity (MSS)} maximises the sum of sensitivity and specificity. ESS and MSS thresholds are calculated separately using training and independent test data. \textbf{Cloglog value} indicates the continuous habitat suitability threshold. \textbf{Fractional predicted area} represents the proportion of training background locations classified as suitable. \textbf{Training omission rate} represents the proportion of training occurrences classified as unsuitable. \textbf{Test omission rate} reports the omission statistic for independent test data as calculated by SDMtune. \textbf{P-values} are obtained from the one-tailed exact binomial test implemented in SDMtune, intended to assess whether predictions perform better than expected by chance.
+
+\section*{Variable importance}\label{variable-importance-1}
+\addcontentsline{toc}{section}{Variable importance}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/STRCANv0c1_CE/PicVarImpVIFs_STRCAN.png}
+\end{center}
+
+Importance (mean and standard deviation from 99 permutations, on the x-axis) of the ecogeographical variables (first y-axis, left side), and their variance inflation factor values (second y-axis, right side). For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Marginal responses}\label{marginal-responses-1}
+\addcontentsline{toc}{section}{Marginal responses}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/STRCANv0c1_CE/PicMargResp_STRCAN.png}
+\end{center}
+
+Marginalised for arithmetic mean response curves illustrating the effect of each ecogeographical variable on the habitat suitability when all the other variables have their arithmetic mean values. The y-axis shows the predicted habitat suitability (cloglog-transformed), while the x-axis shows the standardised (centred and scaled) value of the ecogeographical variable. Dots at a value of 1 on the y-axis illustrate presence locations in the environment (on the x-axis), while dots at a value of 0 illustrate background locations used in modelling. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Habitat and conservation associations}\label{habitat-and-conservation-associations-1}
+\addcontentsline{toc}{section}{Habitat and conservation associations}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/STRCANv0c1_CE/PicAssoc_STRCAN.png}
+\end{center}
+
+Associations between predicted suitability and: (A) land use/land cover classes, (B) Natura 2000 status, (C) stratified EU protected habitat classes, (D) conservation regime, and (E) EU protected habitats. The y-axis (in panels A, B, C, and D, but x-axis in panel E) show continuous relative suitability index (derivative of Manly's index of preference). Colours in (C) and (E) correspond to stratified EU protected habitat classes. For classifications composed of multiple individual polygons, polygon-level indices were additionally calculated to show within-category variation. The figures therefore combine category-level estimates (black points) with the distributions of polygon-level values (boxplots, where applicable, grey dots are outliers). Labels above and below the panels (where applicable) report, respectively, the percentage of total predicted suitability and the percentage of mapped area represented by each category. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Conservation prioritisation}\label{conservation-prioritisation-1}
+\addcontentsline{toc}{section}{Conservation prioritisation}
+
+\begin{center}
+\includegraphics[width=0.85\linewidth,height=0.70\textheight,keepaspectratio]{results/STRCANv0c1_CE/PicPrior_STRCAN.png}
+\end{center}
+
+Single-species conservation prioritisation focusing on maximisation of core area protection (CAZMAX) while accounting for site connectivity: (A) relative site rank; (B) relationship between apparent-population and extinction-risk curves with a simplified classification, spatially demonstrated in the bottom row; (C) spatial distribution of the proposed classification of site-prioritisation results. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\chapter*{\texorpdfstring{\emph{Vertigo angustior} (VERANG)}{Vertigo angustior (VERANG)}}\label{verang}
+\addcontentsline{toc}{chapter}{\emph{Vertigo angustior} (VERANG)}
+
+\subsection*{Model description}\label{model-description-2}
+\addcontentsline{toc}{subsection}{Model description}
+
+Occurrence and background data were used for model training with four block spatial cross-validation; no independent test split was used. Sampling-bias/background treatment: \textbf{Phenology Weighted Target Group}. Accumulated LULC change within the 1 ha analysis cell was not used for observation filtering; accumulated LULC change within the home-range radius around the analysis cell was not used for observation filtering.
+
+The final data set contained \textbf{39} presence records: \textbf{39} for training with four spatial block cross-validation. Training background contained \textbf{40000} locations.
+
+\subsection*{Expert assessment scores}\label{expert-assessment-scores-2}
+\addcontentsline{toc}{subsection}{Expert assessment scores}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Marginal responses and variable importance score:} 5 (excellent ecological interpretability)
+\item
+  \textbf{Map score:} 5 (excellent agreement with known distribution)
+\item
+  \textbf{Applicability score:} 4 (high applicability)
+\end{itemize}
+
+The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Areas of low predicted suitability agree with current knowledge of the species' distribution, while high-suitability areas correspond well to known habitats and recent occurrence records, notably around Lakes Engure and Sita, Krustkalni and Teiči. However, not all predicted areas of high suitability have been field-verified, and local habitat conditions and management history may influence actual species occurrence. The habitat suitability map is considered suitable for conservation planning when used alongside other ecological information.
+
+\subsection*{Statistical evaluation}\label{statistical-evaluation-2}
+\addcontentsline{toc}{subsection}{Statistical evaluation}
+
+The final model had a training TSS of \textbf{0.806}, with a training-derived cloglog threshold of \textbf{0.3}. Combined training AUC was \textbf{0.955}.
+
+\subsubsection*{Spatial cross-validation}\label{spatial-cross-validation-2}
+\addcontentsline{toc}{subsubsection}{Spatial cross-validation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{AUC:} 0.9081 ± 0.0431; null models: 0.5247 ± 0.0635; z = 6.0364, p \textless{} 0.001
+\item
+  \textbf{CBI:} 0.7505 ± 0.0593; null models: -0.0077 ± 0.1743; z = 4.3491, p \textless{} 0.001
+\item
+  \textbf{OR10:} 0.2111 ± 0.1625; null models: 0.269 ± 0.1174; z = -0.4929, p = 0.311
+\item
+  \textbf{ORMTP:} 0.05 ± 0.0577; null models: 0.1273 ± 0.1195; z = -0.6474, p = 0.259
+\end{itemize}
+
+\subsection*{Conservation prioritisation summary}\label{conservation-prioritisation-summary-2}
+\addcontentsline{toc}{subsection}{Conservation prioritisation summary}
+
+The primary priority area covers \textbf{2.7\%} of Latvia and contains \textbf{27.5\%} of the summed habitat suitability (apparent population proxy).
+
+The broader high importance area covers \textbf{6.3\%} of Latvia and contains \textbf{44.6\%} of the summed habitat suitability.
+
+For comparison, the area classified as suitable using the maximum training sensitivity plus specificity habitat suitability threshold contains \textbf{44.6\%} of the apparent population.
+
+\subsection*{Model development history}\label{model-development-history-2}
+\addcontentsline{toc}{subsection}{Model development history}
+
+The following diagram describes version evolution during modelling.
+Colour codes:
+
+\begin{itemize}
+\item
+  \textbf{white}: branch in version evolution from the initial EGV selection up
+  until the best version;
+\item
+  \textbf{green}: the final version;
+\item
+  \textbf{grey}: other versions.
+\end{itemize}
+
+All the modifications leading to the final model version are described below the
+diagram.
+
+\includegraphics[width=1\linewidth]{figures/version_evolution/VERANG_version_evolution}
+
+\textbf{cv\_v0c1\_CE -\textgreater{} cv\_v1c1}
+
+\begin{itemize}
+\item
+  EGVs included:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    egv\_097: (Distance\_WaterInside\_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+  \end{itemize}
+\end{itemize}
+
+\section*{Habitat suitability}\label{habitat-suitability-2}
+\addcontentsline{toc}{section}{Habitat suitability}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/VERANGcv_v1b1_CE/PicHSmap_VERANG.png}
+\end{center}
+
+Predicted continuous habitat suitability across Latvia. The warmer the colour, the higher is the predicted habitat suitability. Value in the middle of the legend corresponds to the maximum training sensitivity plus specificity threshold. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Model thresholds}\label{model-thresholds-2}
+\addcontentsline{toc}{section}{Model thresholds}
+
+Alternative threshold selection criteria for converting continuous habitat suitability predictions into binary representations of suitable and unsuitable habitat.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+
+\begin{tabular}{lrrr}
+\toprule
+Threshold & Cloglog value & Fractional predicted area & Training omission rate\\
+\midrule
+Minimum training presence & 0.0395413 & 0.3817028 & 0.0000000\\
+Equal training sensitivity and specificity & 0.1660499 & 0.1282000 & 0.1282051\\
+Maximum training sensitivity plus specificity & 0.2998159 & 0.0660356 & 0.1282051\\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\textbf{Minimum training presence (MTP)} retains all training occurrences. \textbf{Equal sensitivity and specificity (ESS)} minimises the difference between sensitivity and specificity. \textbf{Maximum sensitivity plus specificity (MSS)} maximises the sum of sensitivity and specificity. \textbf{Cloglog value} indicates the continuous habitat suitability threshold. \textbf{Fractional predicted area} represents the proportion of training background locations classified as suitable. \textbf{Training omission rate} represents the proportion of training occurrences classified as unsuitable.
+
+\section*{Variable importance}\label{variable-importance-2}
+\addcontentsline{toc}{section}{Variable importance}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/VERANGcv_v1b1_CE/PicVarImpVIFs_VERANG.png}
+\end{center}
+
+Importance (mean and standard deviation from 99 permutations, on the x-axis) of the ecogeographical variables (first y-axis, left side), and their variance inflation factor values (second y-axis, right side). For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Marginal responses}\label{marginal-responses-2}
+\addcontentsline{toc}{section}{Marginal responses}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/VERANGcv_v1b1_CE/PicMargResp_VERANG.png}
+\end{center}
+
+Marginalised for arithmetic mean response curves illustrating the effect of each ecogeographical variable on the habitat suitability when all the other variables have their arithmetic mean values. The y-axis shows the predicted habitat suitability (cloglog-transformed), while the x-axis shows the standardised (centred and scaled) value of the ecogeographical variable. Dots at a value of 1 on the y-axis illustrate presence locations in the environment (on the x-axis), while dots at a value of 0 illustrate background locations used in modelling. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Habitat and conservation associations}\label{habitat-and-conservation-associations-2}
+\addcontentsline{toc}{section}{Habitat and conservation associations}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/VERANGcv_v1b1_CE/PicAssoc_VERANG.png}
+\end{center}
+
+Associations between predicted suitability and: (A) land use/land cover classes, (B) Natura 2000 status, (C) stratified EU protected habitat classes, (D) conservation regime, and (E) EU protected habitats. The y-axis (in panels A, B, C, and D, but x-axis in panel E) show continuous relative suitability index (derivative of Manly's index of preference). Colours in (C) and (E) correspond to stratified EU protected habitat classes. For classifications composed of multiple individual polygons, polygon-level indices were additionally calculated to show within-category variation. The figures therefore combine category-level estimates (black points) with the distributions of polygon-level values (boxplots, where applicable, grey dots are outliers). Labels above and below the panels (where applicable) report, respectively, the percentage of total predicted suitability and the percentage of mapped area represented by each category. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Conservation prioritisation}\label{conservation-prioritisation-2}
+\addcontentsline{toc}{section}{Conservation prioritisation}
+
+\begin{center}
+\includegraphics[width=0.85\linewidth,height=0.70\textheight,keepaspectratio]{results/VERANGcv_v1b1_CE/PicPrior_VERANG.png}
+\end{center}
+
+Single-species conservation prioritisation focusing on maximisation of core area protection (CAZMAX) while accounting for site connectivity: (A) relative site rank; (B) relationship between apparent-population and extinction-risk curves with a simplified classification, spatially demonstrated in the bottom row; (C) spatial distribution of the proposed classification of site-prioritisation results. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\chapter*{\texorpdfstring{\emph{Vertigo geyeri} (VERGEY)}{Vertigo geyeri (VERGEY)}}\label{vergey}
+\addcontentsline{toc}{chapter}{\emph{Vertigo geyeri} (VERGEY)}
+
+\subsection*{Model description}\label{model-description-3}
+\addcontentsline{toc}{subsection}{Model description}
+
+Occurrence and background data were divided into model-training with four block spatial cross-validation data and an independent test set. Sampling-bias/background treatment: \textbf{Phenology Weighted Target Group}. Accumulated LULC change within the 1 ha analysis cell was not used for observation filtering; accumulated LULC change within the home-range radius around the analysis cell was not used for observation filtering.
+
+The final data set contained \textbf{44} presence records: \textbf{33} for training with four spatial block cross-validation and \textbf{11} for independent testing. Training background contained \textbf{30005} locations, with \textbf{9995} additional independent-test background locations.
+
+\subsection*{Expert assessment scores}\label{expert-assessment-scores-3}
+\addcontentsline{toc}{subsection}{Expert assessment scores}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Marginal responses and variable importance score:} 5 (excellent ecological interpretability)
+\item
+  \textbf{Map score:} 5 (excellent agreement with known distribution)
+\item
+  \textbf{Applicability score:} 4 (high applicability)
+\end{itemize}
+
+The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Areas of low predicted suitability are considered realistic, while the overall spatial pattern of potential habitat suitability is ecologically plausible. Notably, high suitability is predicted at locations where the species was only recently discovered. However, the species does not occupy all apparently suitable habitats, and further field verification of predicted high-suitability areas is necessary. The habitat suitability map is considered suitable for conservation planning when used alongside other ecological information.
+
+\subsection*{Statistical evaluation}\label{statistical-evaluation-3}
+\addcontentsline{toc}{subsection}{Statistical evaluation}
+
+The final model had a training TSS of \textbf{0.935}, with a training-derived cloglog threshold of \textbf{0.192}. Combined training AUC was \textbf{0.987} and combined test AUC was \textbf{0.968}.
+
+\subsubsection*{Spatial cross-validation}\label{spatial-cross-validation-3}
+\addcontentsline{toc}{subsubsection}{Spatial cross-validation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{AUC:} 0.9578 ± 0.0381; null models: 0.3824 ± 0.086; z = 6.6905, p \textless{} 0.001
+\item
+  \textbf{CBI:} 0.842 ± 0.0529; null models: -0.305 ± 0.1894; z = 6.0556, p \textless{} 0.001
+\item
+  \textbf{OR10:} 0.2153 ± 0.1234; null models: 0.446 ± 0.1269; z = -1.818, p = 0.035
+\item
+  \textbf{ORMTP:} 0.0625 ± 0.0722; null models: 0.3625 ± 0.116; z = -2.5861, p = 0.005
+\end{itemize}
+
+\subsubsection*{Independent testing}\label{independent-testing-1}
+\addcontentsline{toc}{subsubsection}{Independent testing}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{TSS:} 0.838; \textbf{sensitivity:} 0.909; \textbf{specificity:} 0.929
+\item
+  \textbf{AUC:} 0.971; null models: 0.3305 ± 0.2539; z = 2.5209, p = 0.006
+\item
+  \textbf{CBI:} 0.765; null models: -0.3579 ± 0.6342; z = 1.7706, p = 0.038
+\item
+  \textbf{OR10:} 0.182; null models: 0.5418 ± 0.3225; z = -1.1163, p = 0.132
+\item
+  \textbf{ORMTP:} 0.091; null models: 0.4118 ± 0.3454; z = -0.9292, p = 0.176
+\end{itemize}
+
+\subsection*{Conservation prioritisation summary}\label{conservation-prioritisation-summary-3}
+\addcontentsline{toc}{subsection}{Conservation prioritisation summary}
+
+The primary priority area covers \textbf{1.8\%} of Latvia and contains \textbf{27.5\%} of the summed habitat suitability (apparent population proxy).
+
+The broader high importance area covers \textbf{5.6\%} of Latvia and contains \textbf{46.6\%} of the summed habitat suitability.
+
+For comparison, the area classified as suitable using the maximum training sensitivity plus specificity habitat suitability threshold contains \textbf{46.7\%} of the apparent population.
+
+\subsection*{Model development history}\label{model-development-history-3}
+\addcontentsline{toc}{subsection}{Model development history}
+
+The following diagram describes version evolution during modelling.
+Colour codes:
+
+\begin{itemize}
+\item
+  \textbf{white}: branch in version evolution from the initial EGV selection up
+  until the best version;
+\item
+  \textbf{green}: the final version;
+\item
+  \textbf{grey}: other versions.
+\end{itemize}
+
+All the modifications leading to the final model version are described below the
+diagram.
+
+\includegraphics[width=1\linewidth]{figures/version_evolution/VERGEY_version_evolution}
+
+\textbf{v0c1\_CE -\textgreater{} v1c1}
+
+\begin{itemize}
+\item
+  EGVs included:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    egv\_097: (Distance\_WaterInside\_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+  \end{itemize}
+\end{itemize}
+
+\section*{Habitat suitability}\label{habitat-suitability-3}
+\addcontentsline{toc}{section}{Habitat suitability}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/VERGEYv1b1_CE/PicHSmap_VERGEY.png}
+\end{center}
+
+Predicted continuous habitat suitability across Latvia. The warmer the colour, the higher is the predicted habitat suitability. Value in the middle of the legend corresponds to the maximum training sensitivity plus specificity threshold. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Model thresholds}\label{model-thresholds-3}
+\addcontentsline{toc}{section}{Model thresholds}
+
+Alternative threshold selection criteria for converting continuous habitat suitability predictions into binary representations of suitable and unsuitable habitat.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+
+\begin{tabular}{lrrrrl}
+\toprule
+Threshold & Cloglog value & Fractional predicted area & Training omission rate & Test omission rate & P-values\\
+\midrule
+Minimum training presence & 0.1918849 & 0.0648845 & 0.0000000 & 9.98e-05 & <0.0001\\
+Equal training sensitivity and specificity & 0.2176287 & 0.0544311 & 0.0606061 & 9.98e-05 & <0.0001\\
+Maximum training sensitivity plus specificity & 0.1918849 & 0.0648845 & 0.0000000 & 9.98e-05 & <0.0001\\
+Equal test sensitivity and specificity & 0.1599522 & 0.0822292 & 0.0000000 & 9.98e-05 & <0.0001\\
+Maximum test sensitivity plus specificity & 0.3114742 & 0.0330248 & 0.0909091 & 9.98e-05 & <0.0001\\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\textbf{Minimum training presence (MTP)} retains all training occurrences. \textbf{Equal sensitivity and specificity (ESS)} minimises the difference between sensitivity and specificity. \textbf{Maximum sensitivity plus specificity (MSS)} maximises the sum of sensitivity and specificity. ESS and MSS thresholds are calculated separately using training and independent test data. \textbf{Cloglog value} indicates the continuous habitat suitability threshold. \textbf{Fractional predicted area} represents the proportion of training background locations classified as suitable. \textbf{Training omission rate} represents the proportion of training occurrences classified as unsuitable. \textbf{Test omission rate} reports the omission statistic for independent test data as calculated by SDMtune. \textbf{P-values} are obtained from the one-tailed exact binomial test implemented in SDMtune, intended to assess whether predictions perform better than expected by chance.
+
+\section*{Variable importance}\label{variable-importance-3}
+\addcontentsline{toc}{section}{Variable importance}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/VERGEYv1b1_CE/PicVarImpVIFs_VERGEY.png}
+\end{center}
+
+Importance (mean and standard deviation from 99 permutations, on the x-axis) of the ecogeographical variables (first y-axis, left side), and their variance inflation factor values (second y-axis, right side). For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Marginal responses}\label{marginal-responses-3}
+\addcontentsline{toc}{section}{Marginal responses}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/VERGEYv1b1_CE/PicMargResp_VERGEY.png}
+\end{center}
+
+Marginalised for arithmetic mean response curves illustrating the effect of each ecogeographical variable on the habitat suitability when all the other variables have their arithmetic mean values. The y-axis shows the predicted habitat suitability (cloglog-transformed), while the x-axis shows the standardised (centred and scaled) value of the ecogeographical variable. Dots at a value of 1 on the y-axis illustrate presence locations in the environment (on the x-axis), while dots at a value of 0 illustrate background locations used in modelling. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Habitat and conservation associations}\label{habitat-and-conservation-associations-3}
+\addcontentsline{toc}{section}{Habitat and conservation associations}
+
+\begin{center}
+\includegraphics[width=1\linewidth,height=0.70\textheight,keepaspectratio]{results/VERGEYv1b1_CE/PicAssoc_VERGEY.png}
+\end{center}
+
+Associations between predicted suitability and: (A) land use/land cover classes, (B) Natura 2000 status, (C) stratified EU protected habitat classes, (D) conservation regime, and (E) EU protected habitats. The y-axis (in panels A, B, C, and D, but x-axis in panel E) show continuous relative suitability index (derivative of Manly's index of preference). Colours in (C) and (E) correspond to stratified EU protected habitat classes. For classifications composed of multiple individual polygons, polygon-level indices were additionally calculated to show within-category variation. The figures therefore combine category-level estimates (black points) with the distributions of polygon-level values (boxplots, where applicable, grey dots are outliers). Labels above and below the panels (where applicable) report, respectively, the percentage of total predicted suitability and the percentage of mapped area represented by each category. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\section*{Conservation prioritisation}\label{conservation-prioritisation-3}
+\addcontentsline{toc}{section}{Conservation prioritisation}
+
+\begin{center}
+\includegraphics[width=0.85\linewidth,height=0.70\textheight,keepaspectratio]{results/VERGEYv1b1_CE/PicPrior_VERGEY.png}
+\end{center}
+
+Single-species conservation prioritisation focusing on maximisation of core area protection (CAZMAX) while accounting for site connectivity: (A) relative site rank; (B) relationship between apparent-population and extinction-risk curves with a simplified classification, spatially demonstrated in the bottom row; (C) spatial distribution of the proposed classification of site-prioritisation results. For full-resolution results, refer to the \href{https://zenodo.org/records/25008799}{repository} or the \href{https://aavotins.github.io/HiQBioDiv_SDMs_Mollusca/}{online document}.
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-Allouche2006TSS}
+Allouche, Omri, Asaf Tsoar, and Ronen Kadmon. 2006. {``Assessing the Accuracy of Species Distribution Models: Prevalence, Kappa and the True Skill Statistic (TSS).''} \emph{Journal of Applied Ecology} 43: 1223--32. \url{https://doi.org/10.1111/j.1365-2664.2006.01214.x}.
+
+\bibitem[\citeproctext]{ref-Avotins2026sdmhelpers}
+Avotins, Andris. 2026. \emph{Sdmhelpers: Helper Functions for Species Distribution Modelling}. \url{https://github.com/aavotins/sdmhelpers}.
+
+\bibitem[\citeproctext]{ref-AvotinsEtAl2025EGV}
+Avotins, Andris, Jekaterīna Butkeviča, Betija Rubene, et al. 2025. {``High-Resolution Ecogeographical Variable Dataset Describing Latvia, 2024.''} Version 1.0.1. Zenodo. \url{https://doi.org/10.5281/zenodo.17805905}.
+
+\bibitem[\citeproctext]{ref-DabasDati2026}
+DabasDati.lv. 2026. \emph{DabasDati.lv: Nature Observation Portal}. \url{https://dabasdati.lv/en/dosearch/}.
+
+\bibitem[\citeproctext]{ref-DormannEtAl2013Collinearity}
+Dormann, Carsten F., Jane Elith, Sven Bacher, et al. 2013a. {``Collinearity: A Review of Methods to Deal with It and a Simulation Study Evaluating Their Performance.''} \emph{Ecography} 36 (1): 27--46. \url{https://doi.org/10.1111/j.1600-0587.2012.07348.x}.
+
+\bibitem[\citeproctext]{ref-Dormann2013Collinearity}
+Dormann, Carsten F., Jane Elith, Sven Bacher, et al. 2013b. {``Collinearity: A Review of Methods to Deal with It and a Simulation Study Evaluating Their Performance.''} \emph{Ecography} 36: 27--46. \url{https://doi.org/10.1111/j.1600-0587.2012.07348.x}.
+
+\bibitem[\citeproctext]{ref-Elith2011MaxEnt}
+Elith, Jane, Steven J. Phillips, Trevor Hastie, Miroslav Dudík, Yung En Chee, and Colin J. Yates. 2011. {``A Statistical Explanation of MaxEnt for Ecologists.''} \emph{Diversity and Distributions} 17: 43--57. \url{https://doi.org/10.1111/j.1472-4642.2010.00725.x}.
+
+\bibitem[\citeproctext]{ref-FengEtAl2019Collinearity}
+Feng, Xiao, Daniel S. Park, Yiyun Liang, Ram Pandey, and Monica Papes. 2019. {``Collinearity in Ecological Niche Modeling: Confusions and Challenges.''} \emph{Ecology and Evolution} 9 (18): 10365--76. \url{https://doi.org/10.1002/ece3.5555}.
+
+\bibitem[\citeproctext]{ref-Fourcade2014Bias}
+Fourcade, Yoan, Jan O. Engler, Dennis Rödder, and Jean Secondi. 2014. {``Mapping Species Distributions with MAXENT Using a Geographically Biased Sample of Presence Data: A Performance Assessment of Methods for Correcting Sampling Bias.''} \emph{PLOS ONE} 9 (5): e97122. \url{https://doi.org/10.1371/journal.pone.0097122}.
+
+\bibitem[\citeproctext]{ref-Hijmans2012CrossValidation}
+Hijmans, Robert J. 2012. {``Cross-Validation of Species Distribution Models: Removing Spatial Sorting Bias and Calibration with a Null Model.''} \emph{Ecology} 93: 679--88. \url{https://doi.org/10.1890/11-0826.1}.
+
+\bibitem[\citeproctext]{ref-Hirzel2006Boyce}
+Hirzel, Alexandre H., Gwenaëlle Le Lay, Véronique Helfer, Christophe Randin, and Antoine Guisan. 2006. {``Evaluating the Ability of Habitat Suitability Models to Predict Species Presences.''} \emph{Ecological Modelling} 199: 142--52. \url{https://doi.org/10.1016/j.ecolmodel.2006.05.017}.
+
+\bibitem[\citeproctext]{ref-Kass2021ENMeval}
+Kass, Jamie M., Robert Muscarella, Peter J. Galante, et al. 2021. {``ENMeval 2.0: Redesigned for Customizable and Reproducible Modeling of Species' Niches and Distributions.''} \emph{Methods in Ecology and Evolution} 12 (9): 1602--8. \url{https://doi.org/10.1111/2041-210X.13628}.
+
+\bibitem[\citeproctext]{ref-LehtomakiMoilanen2013Workflow}
+Lehtomäki, Joona, and Atte Moilanen. 2013. {``Methods and Workflow for Spatial Conservation Prioritization Using Zonation.''} \emph{Environmental Modelling \& Software} 47: 128--37. \url{https://doi.org/10.1016/j.envsoft.2013.05.001}.
+
+\bibitem[\citeproctext]{ref-Lobo2008AUC}
+Lobo, Jorge M., Alberto Jiménez-Valverde, and Raimundo Real. 2008. {``AUC: A Misleading Measure of the Performance of Predictive Distribution Models.''} \emph{Global Ecology and Biogeography} 17: 145--51. \url{https://doi.org/10.1111/j.1466-8238.2007.00358.x}.
+
+\bibitem[\citeproctext]{ref-ManlyEtAl2002ResourceSelection}
+Manly, Bryan F. J., Lyman L. McDonald, Dana L. Thomas, Trent L. McDonald, and Wallace P. Erickson. 2002. \emph{Resource Selection by Animals: Statistical Design and Analysis for Field Studies}. 2nd ed. Kluwer Academic Publishers.
+
+\bibitem[\citeproctext]{ref-Merow2013MaxEntGuide}
+Merow, Cory, Matthew J. Smith, and John A. Jr. Silander. 2013. {``A Practical Guide to MaxEnt for Modeling Species' Distributions: What It Does, and Why Inputs and Settings Matter.''} \emph{Ecography} 36: 1058--69. \url{https://doi.org/10.1111/j.1600-0587.2013.07872.x}.
+
+\bibitem[\citeproctext]{ref-MoilanenEtAl2022Zonation5}
+Moilanen, Atte, Pauli Lehtinen, Ilmari Kohonen, Joel Jalkanen, Elina A. Virtanen, and Heini Kujala. 2022. {``Novel Methods for Spatial Prioritization with Applications in Conservation, Land Use Planning and Ecological Impact Avoidance.''} \emph{Methods in Ecology and Evolution} 13 (5): 1062--72. \url{https://doi.org/10.1111/2041-210X.13819}.
+
+\bibitem[\citeproctext]{ref-NatureConservationAgency2020OZOLS}
+Nature Conservation Agency of the Republic of Latvia. 2020. \emph{Nature Data Management System OZOLS}. \url{https://www.daba.gov.lv/en/nature-data-management-system-ozols}.
+
+\bibitem[\citeproctext]{ref-Phillips2009Bias}
+Phillips, Steven J., Miroslav Dudík, Jane Elith, et al. 2009. {``Sample Selection Bias and Presence-Only Distribution Models: Implications for Background and Pseudo-Absence Data.''} \emph{Ecological Applications} 19: 181--97. \url{https://doi.org/10.1890/07-2153.1}.
+
+\bibitem[\citeproctext]{ref-Radosavljevic2014Maxent}
+Radosavljevic, Aleksandar, and Robert P. Anderson. 2014. {``Making Better Maxent Models of Species Distributions: Complexity, Overfitting and Evaluation.''} \emph{Journal of Biogeography} 41: 629--43. \url{https://doi.org/10.1111/jbi.12227}.
+
+\bibitem[\citeproctext]{ref-Raes2007Null}
+Raes, Niels, and Hans ter Steege. 2007. {``A Null-Model for Significance Testing of Presence-Only Species Distribution Models.''} \emph{Ecography} 30: 727--36. \url{https://doi.org/10.1111/j.2007.0906-7590.05041.x}.
+
+\bibitem[\citeproctext]{ref-Roberts2017CrossValidation}
+Roberts, David R., Volker Bahn, Simone Ciuti, et al. 2017. {``Cross-Validation Strategies for Data with Temporal, Spatial, Hierarchical, or Phylogenetic Structure.''} \emph{Ecography} 40: 913--29. \url{https://doi.org/10.1111/ecog.02881}.
+
+\bibitem[\citeproctext]{ref-StarkaEtAl2026SpeciesDataset}
+Starka, Rūta, Liene Auniņa, Maksims Balalaikins, et al. 2026. {``Species Dataset for Model-Based Conservation Planning in Latvia: Occurrences, Importance for Nature Conservation Planning and Ecogeographical Variable Selection.''} Version 2.0.1. Zenodo. \url{https://doi.org/10.5281/zenodo.21776959}.
+
+\bibitem[\citeproctext]{ref-StarkaEtAl2026PresenceArticle}
+Starka, Rūta, Solvita Rūsiņa, Liene Auniņa, et al. 2026. {``Occurrence Data for Habitat Suitability Modelling to Support Conservation Planning in Latvia: Species List, Observations and Ecogeographical Variable Selection.''} \emph{Biodiversity Data Journal} 14: e194577. \url{https://doi.org/10.3897/BDJ.14.e194577}.
+
+\bibitem[\citeproctext]{ref-Valavi2019blockCV}
+Valavi, Roozbeh, Jane Elith, José J. Lahoz-Monfort, and Gurutzeta Guillera-Arroita. 2019. {``blockCV: An r Package for Generating Spatially or Environmentally Separated Folds for k-Fold Cross-Validation of Species Distribution Models.''} \emph{Methods in Ecology and Evolution} 10: 225--32. \url{https://doi.org/10.1111/2041-210X.13107}.
+
+\bibitem[\citeproctext]{ref-Vignali2020SDMtune}
+Vignali, Sergio, Arnaud G. Barras, Raphaël Arlettaz, and Veronika Braunisch. 2020. {``SDMtune: An r Package to Tune and Evaluate Species Distribution Models.''} \emph{Ecology and Evolution} 10 (20): 11488--506. \url{https://doi.org/10.1002/ece3.6786}.
+
+\bibitem[\citeproctext]{ref-Warren2011MaxentComplexity}
+Warren, Dan L., and Stephanie N. Seifert. 2011. {``Ecological Niche Modeling in Maxent: The Importance of Model Complexity and the Performance of Model Selection Criteria.''} \emph{Ecological Applications} 21: 335--42. \url{https://doi.org/10.1890/10-1171.1}.
+
+\end{CSLReferences}
+
+\end{document}
