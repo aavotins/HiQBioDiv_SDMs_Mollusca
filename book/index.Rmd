@@ -131,25 +131,44 @@ bookdown::render_book("index.Rmd",
 
 ```
 
+```{r, eval=FALSE, echo=FALSE}
+path <- "R/species_helpers.R"
 
-Darbu secība:
+script <- readLines(path, warn = FALSE)
 
-1. sakārto ./book/results/
+# Replace column names
+script <- gsub(
+  "ORMIN",
+  "ORMTP",
+  script,
+  fixed = TRUE
+)
 
-2. sakārto ./data/ īpašu uzmanību pievēršot species.csv, sakārto linkus uz zenodo un gitbook
+# Replace the spatial CV list element name
+script <- gsub(
+  "ORmin =",
+  '"OR MTP" =',
+  script,
+  fixed = TRUE
+)
 
-3. renderē gitbook (html) ar augstāk esošajām konsolē palaižamajām rindām
+# Replace remaining displayed labels and comments
+script <- gsub(
+  "ORmin",
+  "OR MTP",
+  script,
+  fixed = TRUE
+)
 
-4. manuāli sakārto sugu Rmd: 
+# Check syntax before overwriting
+invisible(parse(text = script))
 
-  - ekspertu vērtējums
+# Save a backup outside the repository
+file.copy(
+  path,
+  tempfile(fileext = ".R")
+)
 
-  - versiju evolūcija
+writeLines(script, path)
+```
 
-5. manuāli sakārto saites uz Zenodo:
-
-6. nodzēš lieko no šī faila (index.Rmd)
-
-7. vēlreiz renderē html ar konsolē kopējamajām rindām
-
-8. sagatavo PDF

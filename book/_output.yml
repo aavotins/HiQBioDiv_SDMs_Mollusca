@@ -6,7 +6,7 @@ bookdown::gitbook:
       collapse: section
       scroll_highlight: true
       before: |
-        <li><a href="./">HiQBioDiv SDMs Template</a></li>
+        <li><a href="./">HiQBioDiv SDMs: Mollusca</a></li>
     edit: https://github.com/HiQBioDiv/HiQBioDiv_SDMs_ResultTemplate/edit/main/book/%s
     download: ["pdf"]
     sharing:

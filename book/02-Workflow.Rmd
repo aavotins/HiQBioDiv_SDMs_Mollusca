@@ -46,7 +46,7 @@ This chapter describes the standardised workflow used to prepare occurrence data
 
     Where LULC change filtering was enabled, cumulative LULC change between the year of observation and 2024 was evaluated both within the 1 ha analysis cell and, where applicable, within a home-range-radius neighbourhood.
 
-2.  **Sampling-effort bias correction.** Sampling-effort bias was addressed with a modified target group approach. target group background correction is commonly used to reduce the effect of geographically biased occurrence sampling in presence-background models [@Phillips2009Bias; @Fourcade2014Bias]. Our modification additionally weighted target group information accordingly **modificējam atbilstoši sugu grupai!**:
+2.  **Sampling-effort bias correction.** Sampling-effort bias was addressed with a modified target group approach. target group background correction is commonly used to reduce the effect of geographically biased occurrence sampling in presence-background models [@Phillips2009Bias; @Fourcade2014Bias]. Our modification additionally weighted target group information accordingly:
 
     a.  Seasonal overlap in recording activity between the focal species and each target group species was quantified using `phenology_overlap_weights()`.
     

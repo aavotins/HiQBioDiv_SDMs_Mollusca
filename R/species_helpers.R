@@ -696,9 +696,9 @@ render_statistical_summary <- function(row) {
     ),
     
     ORMTP = c(
-      "validationORMINemp",
-      "validationORMINnulls",
-      "validationORMINstat"
+      "validationORMTPemp",
+      "validationORMTPnulls",
+      "validationORMTPstat"
     )
   )
   
@@ -818,9 +818,9 @@ render_statistical_summary <- function(row) {
           row$indeptestingOR10emp_mean
         ),
       
-      "indeptestingORMINemp_mean" %in% names(row) &&
+      "indeptestingORMTPemp_mean" %in% names(row) &&
         !is_missing_value(
-          row$indeptestingORMINemp_mean
+          row$indeptestingORMTPemp_mean
         )
     )
     
@@ -911,13 +911,13 @@ render_statistical_summary <- function(row) {
       )
       
       
-      # ORmin
+      # OR MTP
       render_independent_metric(
         row,
         label = "ORMTP",
-        empirical = "indeptestingORMINemp_mean",
-        null = "indeptestingORMINnulls",
-        stat = "indeptestingORMINstat"
+        empirical = "indeptestingORMTPemp_mean",
+        null = "indeptestingORMTPnulls",
+        stat = "indeptestingORMTPstat"
       )
       
       
