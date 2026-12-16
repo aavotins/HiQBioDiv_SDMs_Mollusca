@@ -20,12 +20,7 @@ render_expert_scores(species_result)
 <!-- BEGIN USER:expert_evaluation -->
 
 
-
-
-
-
-
-
+The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no apparent ecological inconsistencies. The habitat suitability map is the most satisfactory among the evaluated model versions, with plausible areas of low suitability and reduced, although still apparent, overprediction associated with water bodies. However, high suitability is predicted in some areas where the species is known to be absent, notably the Gauja valley between Sigulda and Līgatne. Such discrepancies may reflect unaccounted-for microclimatic conditions associated with ravines, slopes and river valleys. Overall, the model is ecologically credible, but remaining spatial inconsistencies warrant caution when interpreting single-species conservation prioritisation results.
 
 
 <!-- END USER:expert_evaluation -->
@@ -42,13 +37,187 @@ render_prioritization_summary(species_result)
 <!-- BEGIN USER:version_evolution -->
 
 
+The following diagram describes version evolution during modelling. 
+Colour codes:
+
+- **white**: branch in version evolution from the initial EGV selection up 
+until the best version;
+
+- **green**: the final version;
+
+- **grey**: other versions.
+
+All the modifications leading to the final model version are described below the 
+diagram.
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(DiagrammeR))
+suppressPackageStartupMessages(library(DiagrammeRsvg))
+suppressPackageStartupMessages(library(rsvg))
+
+bombom_shema="digraph flowchart {
+  rankdir = LR
+
+
+  # node type pamatainavas
+  node [fontname = Helvetica, shape = none,style=none,fontface=bold,fontsize=6,fontcolor=white];{
+    node [label='Pamatainavas']; level0;
+    node [label='Level 1']; level1;
+    node [label='Level 2']; level2;
+    node [label='Level 3']; level3;
+    node [label='Level 4']; level4;
+    node [label='Level 5']; level5;
+    node [label='Level 6']; level6;
+    node [label='Level 7']; level7;
+    node [label='Level 8']; level8;
+  }
+
+
+  # node type 0: grupas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+    node [label='ENAMON']; sp2;
+  }
+
+  # node type: versijas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+  node [label='cv_v0b1_CE']; cv_v0b1_CE;
+  node [label='cv_v1b1']; cv_v1b1;
+  node [label='cv_v2b1']; cv_v2b1;
+  }
+  
+  # node type: versijas-i
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=black, fillcolor='#CECECE'];{
+  node [label='v0b1_CE']; v0b1_CE;
+  node [label='v1b1']; v1b1;
+  node [label='v2b1']; v2b1;
+  node [label='v3b1']; v3b1;  
+  node [label='cv_v3b1']; cv_v3b1;
+  }
+  
+    # node type: previous-best
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=black, fillcolor='#407F40'];{
+  node [label='cv_v3b1']; cv_v3b1;
+  }
+  
+    # specify which nodes are of the same 'rank' so that they'll be drawn at the same level
+      {rank = same; level0 sp2}
+      {rank = same; level1 v0b1_CE cv_v0b1_CE}
+      {rank = same; level2 v1b1 cv_v1b1}
+      {rank = same; level3 v2b1 cv_v2b1}
+      {rank = same; level4 v3b1 cv_v3b1}
+
+    edge[tailclip = true, headclip = true,color=white,arrowhead=none];
+      level0 -> level1
+      level1 -> level2
+      level2 -> level3
+      level3 -> level4
+      level4 -> level5
+      level5 -> level6
+      level6 -> level7
+      level7 -> level8
+      
+    edge[tailclip = true, headclip = true,color=black,arrowhead=none];
+      sp3 -> v0b1_CE
+      v0b1_CE -> v1b1
+      v1b1 -> v2b1
+      v2b1 -> v3b1
+      sp3 -> cv_v0b1_CE
+      v0b1_CE -> cv_v1b1
+      v1b1 -> cv_v2b1
+      v2b1 -> cv_v3b1
+
+}"
+
+species_code="ENAMON"
+graph <- DiagrammeR::grViz(bombom_shema)
+
+# Persistent output directory relative to book/
+out_dir <- file.path("figures", "version_evolution")
+
+if (!dir.exists(out_dir)) {
+  dir.create(
+    out_dir,
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+}
+
+svg_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.svg")
+)
+
+pdf_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.pdf")
+)
+
+svg_txt <- DiagrammeRsvg::export_svg(graph)
+
+writeLines(
+  svg_txt,
+  svg_file
+)
+
+rsvg::rsvg_pdf(
+  svg_file,
+  pdf_file
+)
+
+if (knitr::is_html_output()) {
+
+  knitr::include_graphics(svg_file)
+
+} else if (knitr::is_latex_output()) {
+
+  knitr::include_graphics(pdf_file)
+}
+
+
+```
 
 
 
 
-Describe model-version changes here. R chunks may be included in this block.
+**cv_v0c1_CE -\> cv_v1c1**
+
+- EGVs excluded:
+
+  - egv_423: (General_ForestsWithoutInventory_cell.tif) Fractional cover of Forests Without Inventory within the analysis cell (1 ha)
+
+  - egv_424: (General_ForestsWithoutInventory_r500.tif) Fractional cover of Forests Without Inventory within the 0.5 km landscape
+
+  - egv_425: (General_ForestsWithoutInventory_r1250.tif) Fractional cover of Forests Without Inventory within the 1.25 km landscape
+
+  - egv_454: (General_TreesOutsideForests_cell.tif) Fractional cover of Tree covered areas Outside Forests within the analysis cell (1 ha)
+
+  - egv_455: (General_TreesOutsideForests_r500.tif) Fractional cover of Tree covered areas Outside Forests within the 0.5 km landscape
+
+  - egv_456: (General_TreesOutsideForests_r1250.tif) Fractional cover of Tree covered areas Outside Forests within the 1.25 km landscape
+  
 
 
+
+- EGVs included:
+
+  - egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+
+
+**cv_v1c1 -\> cv_v2c1**
+
+- EGVs excluded:
+
+  - egv_096: (Distance_Water_cell.tif) Distance to Waterbodies, average within the analysis cell (1 ha)
+
+
+
+**cv_v2c1 -\> cv_v3c1**
+
+- EGVs excluded:
+
+  - egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
 
 
 
