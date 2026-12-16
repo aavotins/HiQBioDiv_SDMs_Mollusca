@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Ena montana (ENAMON) | HiQBioDiv results: template</title>
+  <meta name="description" content="<p>Species distribution modelling results and their post-processing for a
+HiQBioDiv taxonomic group: <strong>grupas nosaukums</strong>.</p>" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Ena montana (ENAMON) | HiQBioDiv results: template" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="<p>Species distribution modelling results and their post-processing for a
+HiQBioDiv taxonomic group: <strong>grupas nosaukums</strong>.</p>" />
+  <meta name="github-repo" content="HiQBioDiv/HiQBioDiv_SDMs_ResultTemplate" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ena montana (ENAMON) | HiQBioDiv results: template" />
+  
+  <meta name="twitter:description" content="<p>Species distribution modelling results and their post-processing for a
+HiQBioDiv taxonomic group: <strong>grupas nosaukums</strong>.</p>" />
+  
+
+<meta name="author" content="Andris Avotins" />
+
+
+<meta name="date" content="2026-01-01" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="species-accounts.html"/>
+<link rel="next" href="strcan.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/codefolding-lua-1.1/codefolding-lua.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">HiQBioDiv SDMs Template</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>About</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#contents-and-organisation"><i class="fa fa-check"></i>Contents and organisation</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#intended-use-and-limitations"><i class="fa fa-check"></i>Intended use and limitations</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#data-availability"><i class="fa fa-check"></i>Data availability</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#funding"><i class="fa fa-check"></i>Funding</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="terminology-and-acronyms.html"><a href="terminology-and-acronyms.html"><i class="fa fa-check"></i><b>1</b> Terminology and acronyms</a>
+<ul>
+<li class="chapter" data-level="" data-path="terminology-and-acronyms.html"><a href="terminology-and-acronyms.html#acronyms-and-abbreviations"><i class="fa fa-check"></i>Acronyms and abbreviations</a></li>
+<li class="chapter" data-level="" data-path="terminology-and-acronyms.html"><a href="terminology-and-acronyms.html#key-terminology"><i class="fa fa-check"></i>Key terminology</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="workflow.html"><a href="workflow.html"><i class="fa fa-check"></i><b>2</b> HiQBioDiv workflow</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="workflow.html"><a href="workflow.html#presences"><i class="fa fa-check"></i><b>2.1</b> Occurrence records</a></li>
+<li class="chapter" data-level="2.2" data-path="workflow.html"><a href="workflow.html#egvs"><i class="fa fa-check"></i><b>2.2</b> Ecogeographical variables</a></li>
+<li class="chapter" data-level="2.3" data-path="workflow.html"><a href="workflow.html#sdms"><i class="fa fa-check"></i><b>2.3</b> Habitat suitability modelling</a></li>
+<li class="chapter" data-level="2.4" data-path="workflow.html"><a href="workflow.html#associations"><i class="fa fa-check"></i><b>2.4</b> Associations</a></li>
+<li class="chapter" data-level="2.5" data-path="workflow.html"><a href="workflow.html#prioritisation"><i class="fa fa-check"></i><b>2.5</b> Site prioritisation</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="species-accounts.html"><a href="species-accounts.html"><i class="fa fa-check"></i><b>3</b> Species accounts</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html"><i class="fa fa-check"></i><em>Ena montana</em> (ENAMON)</a>
+<ul>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#model-description"><i class="fa fa-check"></i>Model description</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#expert-assessment-scores"><i class="fa fa-check"></i>Expert assessment scores</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#statistical-evaluation"><i class="fa fa-check"></i>Statistical evaluation</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#conservation-prioritisation-summary"><i class="fa fa-check"></i>Conservation prioritisation summary</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#model-development-history"><i class="fa fa-check"></i>Model development history</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#habitat-suitability"><i class="fa fa-check"></i>Habitat suitability</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#model-thresholds"><i class="fa fa-check"></i>Model thresholds</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#variable-importance"><i class="fa fa-check"></i>Variable importance</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#marginal-responses"><i class="fa fa-check"></i>Marginal responses</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#habitat-and-conservation-associations"><i class="fa fa-check"></i>Habitat and conservation associations</a></li>
+<li class="chapter" data-level="" data-path="enamon.html"><a href="enamon.html#conservation-prioritisation"><i class="fa fa-check"></i>Conservation prioritisation</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html"><i class="fa fa-check"></i><em>Strigillaria cana</em> (STRCAN)</a>
+<ul>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#model-description-1"><i class="fa fa-check"></i>Model description</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#expert-assessment-scores-1"><i class="fa fa-check"></i>Expert assessment scores</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#statistical-evaluation-1"><i class="fa fa-check"></i>Statistical evaluation</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#conservation-prioritisation-summary-1"><i class="fa fa-check"></i>Conservation prioritisation summary</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#model-development-history-1"><i class="fa fa-check"></i>Model development history</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#habitat-suitability-1"><i class="fa fa-check"></i>Habitat suitability</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#model-thresholds-1"><i class="fa fa-check"></i>Model thresholds</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#variable-importance-1"><i class="fa fa-check"></i>Variable importance</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#marginal-responses-1"><i class="fa fa-check"></i>Marginal responses</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#habitat-and-conservation-associations-1"><i class="fa fa-check"></i>Habitat and conservation associations</a></li>
+<li class="chapter" data-level="" data-path="strcan.html"><a href="strcan.html#conservation-prioritisation-1"><i class="fa fa-check"></i>Conservation prioritisation</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html"><i class="fa fa-check"></i><em>Vertigo angustior</em> (VERANG)</a>
+<ul>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#model-description-2"><i class="fa fa-check"></i>Model description</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#expert-assessment-scores-2"><i class="fa fa-check"></i>Expert assessment scores</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#statistical-evaluation-2"><i class="fa fa-check"></i>Statistical evaluation</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#conservation-prioritisation-summary-2"><i class="fa fa-check"></i>Conservation prioritisation summary</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#model-development-history-2"><i class="fa fa-check"></i>Model development history</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#habitat-suitability-2"><i class="fa fa-check"></i>Habitat suitability</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#model-thresholds-2"><i class="fa fa-check"></i>Model thresholds</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#variable-importance-2"><i class="fa fa-check"></i>Variable importance</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#marginal-responses-2"><i class="fa fa-check"></i>Marginal responses</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#habitat-and-conservation-associations-2"><i class="fa fa-check"></i>Habitat and conservation associations</a></li>
+<li class="chapter" data-level="" data-path="verang.html"><a href="verang.html#conservation-prioritisation-2"><i class="fa fa-check"></i>Conservation prioritisation</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html"><i class="fa fa-check"></i><em>Vertigo geyeri</em> (VERGEY)</a>
+<ul>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#model-description-3"><i class="fa fa-check"></i>Model description</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#expert-assessment-scores-3"><i class="fa fa-check"></i>Expert assessment scores</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#statistical-evaluation-3"><i class="fa fa-check"></i>Statistical evaluation</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#conservation-prioritisation-summary-3"><i class="fa fa-check"></i>Conservation prioritisation summary</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#model-development-history-3"><i class="fa fa-check"></i>Model development history</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#habitat-suitability-3"><i class="fa fa-check"></i>Habitat suitability</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#model-thresholds-3"><i class="fa fa-check"></i>Model thresholds</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#variable-importance-3"><i class="fa fa-check"></i>Variable importance</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#marginal-responses-3"><i class="fa fa-check"></i>Marginal responses</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#habitat-and-conservation-associations-3"><i class="fa fa-check"></i>Habitat and conservation associations</a></li>
+<li class="chapter" data-level="" data-path="vergey.html"><a href="vergey.html#conservation-prioritisation-3"><i class="fa fa-check"></i>Conservation prioritisation</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">HiQBioDiv results: template</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="enamon" class="section level1 unnumbered hasAnchor">
+<h1><em>Ena montana</em> (ENAMON)<a href="enamon.html#enamon" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="model-description" class="section level3 unnumbered hasAnchor">
+<h3>Model description<a href="enamon.html#model-description" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Occurrence and background data were used for model training with four block spatial cross-validation; no independent test split was used. Sampling-bias/background treatment: <strong>Phenology Weighted Target Group</strong>. Observations were retained only where accumulated LULC change within the 1 ha analysis cell from the year of observation to 2024 did not exceed 50%; accumulated LULC change within the home-range radius around the analysis cell was not used for observation filtering.</p>
+<p>The final data set contained <strong>46</strong> presence records: <strong>46</strong> for training with four spatial block cross-validation. Training background contained <strong>40000</strong> locations.</p>
+</div>
+<div id="expert-assessment-scores" class="section level3 unnumbered hasAnchor">
+<h3>Expert assessment scores<a href="enamon.html#expert-assessment-scores" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li><strong>Marginal responses and variable importance score:</strong> 5 (excellent ecological interpretability)</li>
+<li><strong>Map score:</strong> 4 (good agreement with known distribution)</li>
+<li><strong>Applicability score:</strong> 3 (moderate applicability)</li>
+</ul>
+<!-- BEGIN USER:expert_evaluation -->
+<!-- END USER:expert_evaluation -->
+</div>
+<div id="statistical-evaluation" class="section level3 unnumbered hasAnchor">
+<h3>Statistical evaluation<a href="enamon.html#statistical-evaluation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The final model had a training TSS of <strong>0.867</strong>, with a training-derived cloglog threshold of <strong>0.417</strong>. Combined training AUC was <strong>0.971</strong>.</p>
+<div id="spatial-cross-validation" class="section level4 unnumbered hasAnchor">
+<h4>Spatial cross-validation<a href="enamon.html#spatial-cross-validation" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<ul>
+<li><strong>AUC:</strong> 0.8749 ± 0.1197; null models: 0.482 ± 0.0783; z = 5.0205, p &lt; 0.001</li>
+<li><strong>CBI:</strong> 0.7717 ± 0.1026; null models: -0.202 ± 0.2169; z = 4.4893, p &lt; 0.001</li>
+<li><strong>OR10:</strong> 0.3561 ± 0.3931; null models: 0.2079 ± 0.1664; z = 0.8905, p = 0.813</li>
+</ul>
+</div>
+</div>
+<div id="conservation-prioritisation-summary" class="section level3 unnumbered hasAnchor">
+<h3>Conservation prioritisation summary<a href="enamon.html#conservation-prioritisation-summary" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The primary priority area covers <strong>4.9%</strong> of Latvia and contains <strong>27.6%</strong> of the summed habitat suitability (apparent population proxy).</p>
+<p>The broader high importance area covers <strong>6.6%</strong> of Latvia and contains <strong>33.5%</strong> of the summed habitat suitability.</p>
+<p>For comparison, the area classified as suitable using the maximum training sensitivity plus specificity habitat suitability threshold contains <strong>33.5%</strong> of the apparent population.</p>
+</div>
+<div id="model-development-history" class="section level3 unnumbered hasAnchor">
+<h3>Model development history<a href="enamon.html#model-development-history" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<!-- BEGIN USER:version_evolution -->
+<p>Describe model-version changes here. R chunks may be included in this block.</p>
+<!-- END USER:version_evolution -->
+</div>
+<div id="habitat-suitability" class="section level2 unnumbered hasAnchor">
+<h2>Habitat suitability<a href="enamon.html#habitat-suitability" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><img src="results/ENAMONcv_v3c1/PicHSmap_ENAMON.png" style="width:100.0%" /></p>
+<p>Predicted continuous habitat suitability across Latvia. The warmer the colour, the higher is the predicted habitat suitability. Value in the middle of the legend corresponds to the maximum training sensitivity plus specificity threshold. For full-resolution results, refer to the <a href="https://zenodo.org/records/123456">repository</a> or the <a href="https://hiqbiodiv.github.io/example/">online document</a>.</p>
+</div>
+<div id="model-thresholds" class="section level2 unnumbered hasAnchor">
+<h2>Model thresholds<a href="enamon.html#model-thresholds" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Alternative threshold selection criteria for converting continuous habitat suitability predictions into binary representations of suitable and unsuitable habitat.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+Threshold
+</th>
+<th style="text-align:right;">
+Cloglog value
+</th>
+<th style="text-align:right;">
+Fractional predicted area
+</th>
+<th style="text-align:right;">
+Training omission rate
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Minimum training presence
+</td>
+<td style="text-align:right;">
+0.2390290
+</td>
+<td style="text-align:right;">
+0.2197896
+</td>
+<td style="text-align:right;">
+0.0000000
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Equal training sensitivity and specificity
+</td>
+<td style="text-align:right;">
+0.4686782
+</td>
+<td style="text-align:right;">
+0.0904251
+</td>
+<td style="text-align:right;">
+0.0869565
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Maximum training sensitivity plus specificity
+</td>
+<td style="text-align:right;">
+0.4174766
+</td>
+<td style="text-align:right;">
+0.1112944
+</td>
+<td style="text-align:right;">
+0.0217391
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Minimum training presence (MTP)</strong> retains all training occurrences. <strong>Equal sensitivity and specificity (ESS)</strong> minimises the difference between sensitivity and specificity. <strong>Maximum sensitivity plus specificity (MSS)</strong> maximises the sum of sensitivity and specificity. <strong>Cloglog value</strong> indicates the continuous habitat suitability threshold. <strong>Fractional predicted area</strong> represents the proportion of training background locations classified as suitable. <strong>Training omission rate</strong> represents the proportion of training occurrences classified as unsuitable.</p>
+</div>
+<div id="variable-importance" class="section level2 unnumbered hasAnchor">
+<h2>Variable importance<a href="enamon.html#variable-importance" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><img src="results/ENAMONcv_v3c1/PicVarImpVIFs_ENAMON.png" style="width:100.0%" /></p>
+<p>Importance (mean and standard deviation from 99 permutations, on the x-axis) of the ecogeographical variables (first y-axis, left side), and their variance inflation factor values (second y-axis, right side). For full-resolution results, refer to the <a href="https://zenodo.org/records/123456">repository</a> or the <a href="https://hiqbiodiv.github.io/example/">online document</a>.</p>
+</div>
+<div id="marginal-responses" class="section level2 unnumbered hasAnchor">
+<h2>Marginal responses<a href="enamon.html#marginal-responses" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><img src="results/ENAMONcv_v3c1/PicMargResp_ENAMON.png" style="width:100.0%" /></p>
+<p>Marginalised for arithmetic mean response curves illustrating the effect of each ecogeographical variable on the habitat suitability when all the other variables have their arithmetic mean values. The y-axis shows the predicted habitat suitability (cloglog-transformed), while the x-axis shows the standardised (centred and scaled) value of the ecogeographical variable. Dots at a value of 1 on the y-axis illustrate presence locations in the environment (on the x-axis), while dots at a value of 0 illustrate background locations used in modelling. For full-resolution results, refer to the <a href="https://zenodo.org/records/123456">repository</a> or the <a href="https://hiqbiodiv.github.io/example/">online document</a>.</p>
+</div>
+<div id="habitat-and-conservation-associations" class="section level2 unnumbered hasAnchor">
+<h2>Habitat and conservation associations<a href="enamon.html#habitat-and-conservation-associations" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><img src="results/ENAMONcv_v3c1/PicAssoc_ENAMON.png" style="width:100.0%" /></p>
+<p>Associations between predicted suitability and: (A) land use/land cover classes, (B) Natura 2000 status, (C) stratified EU protected habitat classes, (D) conservation regime, and (E) EU protected habitats. The y-axis (in panels A, B, C, and D, but x-axis in panel E) show continuous relative suitability index (derivative of Manly’s index of preference). Colours in (C) and (E) correspond to stratified EU protected habitat classes. For classifications composed of multiple individual polygons, polygon-level indices were additionally calculated to show within-category variation. The figures therefore combine category-level estimates (black points) with the distributions of polygon-level values (boxplots, where applicable, grey dots are outliers). Labels above and below the panels (where applicable) report, respectively, the percentage of total predicted suitability and the percentage of mapped area represented by each category. For full-resolution results, refer to the <a href="https://zenodo.org/records/123456">repository</a> or the <a href="https://hiqbiodiv.github.io/example/">online document</a>.</p>
+</div>
+<div id="conservation-prioritisation" class="section level2 unnumbered hasAnchor">
+<h2>Conservation prioritisation<a href="enamon.html#conservation-prioritisation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><img src="results/ENAMONcv_v3c1/PicPrior_ENAMON.png" style="width:85.0%" /></p>
+<p>Single-species conservation prioritisation focusing on maximisation of core area protection (CAZMAX) while accounting for site connectivity: (A) relative site rank; (B) relationship between apparent-population and extinction-risk curves with a simplified classification, spatially demonstrated in the bottom row; (C) spatial distribution of the proposed classification of site-prioritisation results. For full-resolution results, refer to the <a href="https://zenodo.org/records/123456">repository</a> or the <a href="https://hiqbiodiv.github.io/example/">online document</a>.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="species-accounts.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="strcan.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/HiQBioDiv/HiQBioDiv_SDMs_ResultTemplate/edit/main/book/species/ENAMON.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["HiQBioDiv-SDMs.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section",
+    "scroll_highlight": true
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

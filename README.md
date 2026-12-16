@@ -1,2 +1,3 @@
-# HiQBioDiv_SDMs_ResultTemplate
-Template for taxonomic-group bookdowns
+# HiQBioDiv_SDMs_Mollusca
+
+Species distribution modelling and spatial conservation prioritisation results for molluscs in Latvia.

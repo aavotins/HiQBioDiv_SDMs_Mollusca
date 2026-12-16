@@ -1,0 +1,4 @@
+Threshold,Cloglog value,Fractional predicted area,Training omission rate
+Minimum training presence,0.23902902307317409,0.2197895578715853,0
+Equal training sensitivity and specificity,0.46867820861959264,0.0904251330884007,0.08695652173913043
+Maximum training sensitivity plus specificity,0.41747656332755156,0.11129439404163854,0.021739130434782608
