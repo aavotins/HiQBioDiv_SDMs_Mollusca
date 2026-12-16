@@ -20,22 +20,7 @@ render_expert_scores(species_result)
 <!-- BEGIN USER:expert_evaluation -->
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Areas of low predicted suitability are considered realistic, while the overall spatial pattern of potential habitat suitability is ecologically plausible. Notably, high suitability is predicted at locations where the species was only recently discovered. However, the species does not occupy all apparently suitable habitats, and further field verification of predicted high-suitability areas is necessary. The habitat suitability map is considered suitable for conservation planning when used alongside other ecological information.
 
 
 <!-- END USER:expert_evaluation -->
@@ -56,15 +41,143 @@ render_prioritization_summary(species_result)
 
 
 
+The following diagram describes version evolution during modelling. 
+Colour codes:
+
+- **white**: branch in version evolution from the initial EGV selection up 
+until the best version;
+
+- **green**: the final version;
+
+- **grey**: other versions.
+
+All the modifications leading to the final model version are described below the 
+diagram.
 
 
+```{r, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(DiagrammeR))
+suppressPackageStartupMessages(library(DiagrammeRsvg))
+suppressPackageStartupMessages(library(rsvg))
+
+bombom_shema="digraph flowchart {
+  rankdir = LR
 
 
+  # node type pamatainavas
+  node [fontname = Helvetica, shape = none,style=none,fontface=bold,fontsize=6,fontcolor=white];{
+    node [label='Pamatainavas']; level0;
+    node [label='Level 1']; level1;
+    node [label='Level 2']; level2;
+    node [label='Level 3']; level3;
+    node [label='Level 4']; level4;
+    node [label='Level 5']; level5;
+    node [label='Level 6']; level6;
+    node [label='Level 7']; level7;
+    node [label='Level 8']; level8;
+  }
 
-Describe model-version changes here. R chunks may be included in this block.
+
+  # node type 0: grupas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+    node [label='VERGEY']; sp;
+  }
+
+  # node type: versijas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+  node [label='v0b1_CE']; v0b1_CE;
+  }
+  
+  # node type: versijas-i
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=black, fillcolor='#CECECE'];{
+  node [label='cv_v0b1_CE']; cv_v0b1_CE;
+  node [label='cv_v1b1']; cv_v1b1;
+  }
+  
+    # node type: previous-best
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=black, fillcolor='#407F40'];{
+  node [label='v1b1']; v1b1; 
+  }
+  
+    # specify which nodes are of the same 'rank' so that they'll be drawn at the same level
+      {rank = same; level0 sp}
+      {rank = same; level1 v0b1_CE cv_v0b1_CE}
+      {rank = same; level2 v1b1 cv_v1b1}
+
+    edge[tailclip = true, headclip = true,color=white,arrowhead=none];
+      level0 -> level1
+      level1 -> level2
+      level2 -> level3
+      level3 -> level4
+      level4 -> level5
+      level5 -> level6
+      level6 -> level7
+      level7 -> level8
+      
+    edge[tailclip = true, headclip = true,color=black,arrowhead=none];
+      sp -> v0b1_CE
+      v0b1_CE -> v1b1
+      sp -> cv_v0b1_CE
+      cv_v0b1_CE -> cv_v1b1
+
+}"
+
+species_code="VERGEY"
+graph <- DiagrammeR::grViz(bombom_shema)
+
+# Persistent output directory relative to book/
+out_dir <- file.path("figures", "version_evolution")
+
+if (!dir.exists(out_dir)) {
+  dir.create(
+    out_dir,
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+}
+
+svg_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.svg")
+)
+
+pdf_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.pdf")
+)
+
+svg_txt <- DiagrammeRsvg::export_svg(graph)
+
+writeLines(
+  svg_txt,
+  svg_file
+)
+
+rsvg::rsvg_pdf(
+  svg_file,
+  pdf_file
+)
+
+if (knitr::is_html_output()) {
+
+  knitr::include_graphics(svg_file)
+
+} else if (knitr::is_latex_output()) {
+
+  knitr::include_graphics(pdf_file)
+}
 
 
+```
 
+
+**v0c1_CE -\> v1c1**
+
+
+- EGVs included:
+
+  - egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
 
 
 

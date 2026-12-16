@@ -212,6 +212,7 @@ div.csl-indent {
 <li><strong>Applicability score:</strong> 4 (high applicability)</li>
 </ul>
 <!-- BEGIN USER:expert_evaluation -->
+<p>The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Areas of low predicted suitability are considered realistic, while the overall spatial pattern of potential habitat suitability is ecologically plausible. Notably, high suitability is predicted at locations where the species was only recently discovered. However, the species does not occupy all apparently suitable habitats, and further field verification of predicted high-suitability areas is necessary. The habitat suitability map is considered suitable for conservation planning when used alongside other ecological information.</p>
 <!-- END USER:expert_evaluation -->
 </div>
 <div id="statistical-evaluation-3" class="section level3 unnumbered hasAnchor">
@@ -246,7 +247,24 @@ div.csl-indent {
 <div id="model-development-history-3" class="section level3 unnumbered hasAnchor">
 <h3>Model development history<a href="vergey.html#model-development-history-3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <!-- BEGIN USER:version_evolution -->
-<p>Describe model-version changes here. R chunks may be included in this block.</p>
+<p>The following diagram describes version evolution during modelling.
+Colour codes:</p>
+<ul>
+<li><p><strong>white</strong>: branch in version evolution from the initial EGV selection up
+until the best version;</p></li>
+<li><p><strong>green</strong>: the final version;</p></li>
+<li><p><strong>grey</strong>: other versions.</p></li>
+</ul>
+<p>All the modifications leading to the final model version are described below the
+diagram.</p>
+<p><img src="figures/version_evolution/VERGEY_version_evolution.svg" alt="" width="100%" /></p>
+<p><strong>v0c1_CE -&gt; v1c1</strong></p>
+<ul>
+<li><p>EGVs included:</p>
+<ul>
+<li>egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)</li>
+</ul></li>
+</ul>
 <!-- END USER:version_evolution -->
 </div>
 <div id="habitat-suitability-3" class="section level2 unnumbered hasAnchor">
