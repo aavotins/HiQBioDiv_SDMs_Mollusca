@@ -25,7 +25,10 @@ render_expert_scores(species_result)
 
 
 
+
 The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Known and field-verified locations are well classified, and no clearly implausible areas of high or low suitability have been identified. Although a few areas of potentially underestimated suitability remain unverified in the field, the spatial predictions are consistent with current knowledge of the species’ distribution. Both the response functions and habitat suitability map are considered of high quality and suitable for species conservation, management planning and scenario modelling.
+
+Expert: Digna Pilāte
 
 
 
@@ -51,8 +54,9 @@ render_prioritization_summary(species_result)
 
 
 
+
 The following diagram describes version evolution during modelling. 
-Colour codes:
+Background colour codes:
 
 - **white**: branch in version evolution from the initial EGV selection up 
 until the best version;
@@ -169,6 +173,7 @@ if (knitr::is_html_output()) {
 
 
 There were no modifications made for the initial selection of EGVs.
+
 
 
 

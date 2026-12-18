@@ -22,8 +22,11 @@ render_expert_scores(species_result)
 
 
 
+
 The model exhibits ecologically meaningful response functions, with interpretable habitat characteristics dominating predictor importance and no identified ecological inconsistencies. Areas of low predicted suitability agree with current knowledge of the species’ distribution, while high-suitability areas correspond well to known habitats and recent occurrence records, notably around Lakes Engure and Sita, Krustkalni and Teiči. However, not all predicted areas of high suitability have been field-verified, and local habitat conditions and management history may influence actual species occurrence. The habitat suitability map is considered suitable for conservation planning when used alongside other ecological information.
 
+
+Expert: Digna Pilāte
 
 
 
@@ -48,8 +51,9 @@ render_prioritization_summary(species_result)
 
 
 
+
 The following diagram describes version evolution during modelling. 
-Colour codes:
+Background colour codes:
 
 - **white**: branch in version evolution from the initial EGV selection up 
 until the best version;
@@ -186,6 +190,7 @@ if (knitr::is_html_output()) {
 - EGVs included:
 
   - egv_097: (Distance_WaterInside_cell.tif) Distance to Waterbody Edge Inside Waterbody, average within the analysis cell (1 ha)
+
 
 
 
